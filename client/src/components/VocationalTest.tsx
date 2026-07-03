@@ -43,7 +43,11 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
     }
     
     if (!acceptLGPD) {
-      errors.lgpd = 'Você deve aceitar os termos de LGPD';
+      errors.lgpd = 'Você deve aceitar os termos de LGPD e compartilhamento de dados';
+    }
+    
+    if (!acceptCommunications) {
+      errors.communications = 'Você deve aceitar receber informações sobre cursos e oportunidades';
     }
     
     setFormErrors(errors);
@@ -254,10 +258,11 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
                       onCheckedChange={(checked) => setAcceptCommunications(checked as boolean)}
                       className="mt-1"
                     />
-                    <Label htmlFor="communications" className="text-slate-200 cursor-pointer">
-                      Desejo receber informações sobre cursos, ebooks e aulas gratuitas sobre carreira e formação profissional
+                    <Label htmlFor="communications" className="text-slate-200 cursor-pointer font-semibold">
+                      Desejo receber informações sobre cursos, ebooks e aulas gratuitas sobre carreira e formação profissional *
                     </Label>
                   </div>
+                  {formErrors.communications && <p className="text-red-500 text-sm mt-2">{formErrors.communications}</p>}
                 </div>
               </div>
 
