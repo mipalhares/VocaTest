@@ -16,7 +16,7 @@ export interface UserProfileData {
   name: string;
   email: string;
   phone: string;
-  partnerCompanyId: string;
+  partnerCompanyName: string;
   ageRange: string;
   education: string;
   employment: string;
@@ -24,13 +24,12 @@ export interface UserProfileData {
 
 export default function VocationalTest({ onBack }: VocationalTestProps) {
   const [step, setStep] = useState<'company' | 'form' | 'test' | 'results'>('company');
-  const [selectedCompany, setSelectedCompany] = useState<string>('');
   const [authorizeCompanyShare, setAuthorizeCompanyShare] = useState(false);
   const [userData, setUserData] = useState<UserProfileData>({
     name: '',
     email: '',
     phone: '',
-    partnerCompanyId: '',
+    partnerCompanyName: '',
     ageRange: '',
     education: '',
     employment: ''
@@ -47,11 +46,10 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
   const [randomCharacters, setRandomCharacters] = useState<string[]>([]);
 
   const handleCompanySelection = () => {
-    if (!selectedCompany || !authorizeCompanyShare) {
-      alert('Por favor, selecione uma empresa e autorize o compartilhamento de dados');
+    if (!userData.partnerCompanyName.trim() || !authorizeCompanyShare) {
+      alert('Por favor, digite o nome da empresa e autorize o compartilhamento de dados');
       return;
     }
-    setUserData({ ...userData, partnerCompanyId: selectedCompany });
     setStep('form');
   };
 
@@ -158,21 +156,15 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
             <h1 className="text-3xl font-bold text-white mb-2">Bem-vindo ao Teste Vocacional</h1>
             <p className="text-slate-400 mb-8">Qual empresa disponibilizou este link para você?</p>
 
-            <div className="space-y-4 mb-8">
-              {partnerCompanies.map((company) => (
-                <div
-                  key={company.id}
-                  onClick={() => setSelectedCompany(company.id)}
-                  className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
-                    selectedCompany === company.id
-                      ? 'border-amber-500 bg-amber-500/10'
-                      : 'border-slate-600 bg-slate-700/50 hover:border-amber-400'
-                  }`}
-                >
-                  <h3 className="font-semibold text-white">{company.name}</h3>
-                  <p className="text-slate-400 text-sm">{company.description}</p>
-                </div>
-              ))}
+            <div className="mb-8">
+              <Label className="text-slate-200 mb-2 block">Nome da Empresa Parceira *</Label>
+              <Input
+                placeholder="Ex: EAD Adventista, Empresa XYZ, etc."
+                value={userData.partnerCompanyName}
+                onChange={(e) => handleAnswerChange('partnerCompanyName', e.target.value)}
+                className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 h-12"
+              />
+              <p className="text-slate-500 text-sm mt-2">Digite o nome da empresa que disponibilizou este teste para você</p>
             </div>
 
             <div className="bg-slate-700/50 p-4 rounded-lg border border-slate-600 mb-8">
@@ -184,14 +176,14 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
                   className="mt-1"
                 />
                 <Label htmlFor="authorize-share" className="text-slate-200 cursor-pointer">
-                  Autorizo o compartilhamento de meus dados com a empresa selecionada para fins de orientação profissional e oferecimento de cursos alinhados com meu perfil *
+                  Autorizo o compartilhamento de meus dados com a empresa informada para fins de orientação profissional e oferecimento de cursos alinhados com meu perfil *
                 </Label>
               </div>
             </div>
 
             <Button
               onClick={handleCompanySelection}
-              disabled={!selectedCompany || !authorizeCompanyShare}
+              disabled={!userData.partnerCompanyName.trim() || !authorizeCompanyShare}
               className="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold h-12 disabled:opacity-50"
             >
               Continuar
@@ -483,10 +475,9 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
   // Results Step
   const profileCodes = calculateRIASECProfile(scores);
   const primaryType = riasecTypes[profileCodes[0]];
-  const selectedCompanyInfo = partnerCompanies.find(c => c.id === userData.partnerCompanyId);
 
   const openWhatsApp = () => {
-    const message = `${WHATSAPP_MESSAGE}\n\n--- Dados do Perfil ---\nPerfil: ${primaryType.name} (${primaryType.code})\nNome: ${userData.name}\nEmail: ${userData.email}\nFaixa Etária: ${userData.ageRange}\nEscolaridade: ${userData.education}\nSituação Profissional: ${userData.employment}\nEmpresa Parceira: ${selectedCompanyInfo?.name || 'N/A'}`;
+    const message = `${WHATSAPP_MESSAGE}\n\n--- Dados do Perfil ---\nPerfil: ${primaryType.name} (${primaryType.code})\nNome: ${userData.name}\nEmail: ${userData.email}\nFaixa Etária: ${userData.ageRange}\nEscolaridade: ${userData.education}\nSituação Profissional: ${userData.employment}\nEmpresa Parceira: ${userData.partnerCompanyName}`;
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
     window.open(whatsappUrl, '_blank');
@@ -519,7 +510,7 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
             <strong>Faixa Etária:</strong> ${userData.ageRange}<br>
             <strong>Escolaridade:</strong> ${userData.education}<br>
             <strong>Situação Profissional:</strong> ${userData.employment}<br>
-            <strong>Empresa Parceira:</strong> ${selectedCompanyInfo?.name || 'N/A'}<br>
+            <strong>Empresa Parceira:</strong> ${userData.partnerCompanyName}<br>
             <strong>Data:</strong> ${new Date().toLocaleDateString('pt-BR')}
           </div>
 
@@ -552,7 +543,7 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
           <div class="footer">
             <p>Teste Vocacional RIASEC - VocaTest 2026</p>
             <p>Resultado gerado em ${new Date().toLocaleString('pt-BR')}</p>
-            <p>Compartilhado com ${selectedCompanyInfo?.name || 'EAD Adventista'} para fins educacionais</p>
+            <p>Compartilhado com ${userData.partnerCompanyName} para fins educacionais</p>
           </div>
         </body>
       </html>
@@ -589,7 +580,6 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
                 setCurrentQuestion(0);
                 setSelectedAnswers([]);
                 setScores({ R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 });
-                setSelectedCompany('');
                 setAuthorizeCompanyShare(false);
               }}
               variant="outline"
@@ -626,7 +616,7 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
             </div>
             <div>
               <p className="text-slate-400 text-sm">Empresa Parceira</p>
-              <p className="text-white font-semibold">{selectedCompanyInfo?.name || 'N/A'}</p>
+              <p className="text-white font-semibold">{userData.partnerCompanyName}</p>
             </div>
           </div>
         </Card>
