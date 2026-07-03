@@ -403,7 +403,16 @@ export const riasecTypes: Record<string, RIASECType> = {
     workEnvironment: 'Ambientes dinâmicos, ao ar livre ou em oficinas. Trabalho com ferramentas, máquinas e projetos tangíveis.',
     superpower: '🔧 Construtor de Soluções - Você transforma ideias em realidade através de habilidades práticas e técnicas.',
     inspiringMessage: 'Seu talento em criar e consertar coisas é a base de toda inovação. O mundo precisa de suas mãos criativas e sua capacidade de transformar.',
-    similarCharacters: ['Tony Stark (engenheiro)', 'Bob the Builder', 'Elon Musk (engenheiro)'],
+    similarCharacters: [
+      'Tony Stark (engenheiro)',
+      'Bob the Builder (construtor)',
+      'Elon Musk (engenheiro)',
+      'Nikola Tesla (inventor)',
+      'Steve Wozniak (técnico)',
+      'James Dyson (designer de produtos)',
+      'Richard Branson (empreendedor técnico)',
+      'Linus Torvalds (desenvolvedor de sistemas)'
+    ],
     careers: [
       'Engenheiro Civil',
       'Mecânico/Técnico Automotivo',
@@ -434,7 +443,16 @@ export const riasecTypes: Record<string, RIASECType> = {
     workEnvironment: 'Laboratórios, bibliotecas, universidades ou ambientes de pesquisa. Trabalho que envolve análise de dados e descoberta.',
     superpower: '🔬 Decodificador de Mistérios - Você tem o dom de desvendar o desconhecido e transformar informação em conhecimento.',
     inspiringMessage: 'Sua mente brilhante e curiosidade insaciável são o motor da inovação. O mundo avança porque pessoas como você questionam e investigam.',
-    similarCharacters: ['Sherlock Holmes', 'Marie Curie', 'Albert Einstein'],
+    similarCharacters: [
+      'Albert Einstein (físico)',
+      'Marie Curie (química)',
+      'Sherlock Holmes (investigador)',
+      'Carl Sagan (astrônomo)',
+      'Stephen Hawking (físico)',
+      'Richard Feynman (físico)',
+      'Neil deGrasse Tyson (astrofísico)',
+      'Jane Goodall (primatologista)'
+    ],
     careers: [
       'Cientista/Pesquisador',
       'Engenheiro de Software',
@@ -465,7 +483,16 @@ export const riasecTypes: Record<string, RIASECType> = {
     workEnvironment: 'Estúdios, galerias, agências criativas ou ambientes que permitam liberdade de expressão e inovação.',
     superpower: '🎨 Criador de Mundos - Você tem o poder de transformar emoções e ideias em arte que toca corações e mentes.',
     inspiringMessage: 'Sua criatividade é um presente raro. O mundo é mais belo, mais interessante e mais humano porque você existe e cria.',
-    similarCharacters: ['Leonardo da Vinci', 'Frida Kahlo', 'David Bowie'],
+    similarCharacters: [
+      'Leonardo da Vinci (polímata)',
+      'Frida Kahlo (pintora)',
+      'David Bowie (músico)',
+      'Beyoncé (artista)',
+      'Banksy (artista de rua)',
+      'Marina Abramović (performance)',
+      'Yoko Ono (artista experimental)',
+      'Björk (compositora)'
+    ],
     careers: [
       'Designer Gráfico',
       'Artista Plástico',
@@ -496,7 +523,16 @@ export const riasecTypes: Record<string, RIASECType> = {
     workEnvironment: 'Comunidades, escolas, hospitais ou organizações sociais. Ambientes onde você possa interagir e ajudar pessoas.',
     superpower: '👥 Catalisador de Transformação - Você tem o dom de inspirar, apoiar e transformar vidas através da conexão humana.',
     inspiringMessage: 'Sua capacidade de se conectar com as pessoas e fazer diferença é extraordinária. Você é a razão pela qual muitas pessoas encontram esperança e força.',
-    similarCharacters: ['Mãe Teresa', 'Oprah Winfrey', 'Fred Rogers'],
+    similarCharacters: [
+      'Mãe Teresa (humanitária)',
+      'Oprah Winfrey (comunicadora social)',
+      'Fred Rogers (educador)',
+      'Nelson Mandela (líder social)',
+      'Malala Yousafzai (ativista)',
+      'Bill Gates (filantropo)',
+      'Greta Thunberg (ativista ambiental)',
+      'Paulo Freire (educador)'
+    ],
     careers: [
       'Professor/Educador',
       'Psicólogo Clínico',
@@ -527,7 +563,16 @@ export const riasecTypes: Record<string, RIASECType> = {
     workEnvironment: 'Salas de reuniões, escritórios executivos ou seu próprio negócio. Ambientes onde você possa liderar e tomar decisões.',
     superpower: '💼 Visionário de Oportunidades - Você enxerga possibilidades onde outros veem obstáculos e tem o carisma para levar outros consigo.',
     inspiringMessage: 'Sua visão, coragem e capacidade de liderança são inspiradoras. Você tem o potencial de deixar um legado duradouro e transformar indústrias.',
-    similarCharacters: ['Steve Jobs', 'Oprah Winfrey', 'Richard Branson'],
+    similarCharacters: [
+      'Steve Jobs (visionário)',
+      'Oprah Winfrey (empreendedora)',
+      'Richard Branson (empresário)',
+      'Satya Nadella (CEO)',
+      'Sheryl Sandberg (executiva)',
+      'Jack Ma (empreendedor)',
+      'Indra Nooyi (líder corporativa)',
+      'Arianna Huffington (empreendedora)'
+    ],
     careers: [
       'Empreendedor/Empresário',
       'Executivo/CEO',
@@ -558,7 +603,16 @@ export const riasecTypes: Record<string, RIASECType> = {
     workEnvironment: 'Escritórios bem estruturados com processos claros. Ambientes onde a organização e a precisão são valorizadas.',
     superpower: '📊 Arquiteto de Ordem - Você transforma caos em sistema, criando estruturas que permitem que tudo funcione perfeitamente.',
     inspiringMessage: 'Sua capacidade de organizar, planejar e executar com precisão é fundamental para o sucesso de qualquer empreendimento. O mundo funciona porque pessoas como você cuidam dos detalhes.',
-    similarCharacters: ['Hermione Granger', 'Marie Kondo', 'Warren Buffett'],
+    similarCharacters: [
+      'Hermione Granger (organizada)',
+      'Marie Kondo (organizadora)',
+      'Warren Buffett (investidor)',
+      'Satya Nadella (gestor)',
+      'Sheryl Sandberg (executiva de operações)',
+      'Tim Cook (operações)',
+      'Indra Nooyi (gestora)',
+      'Marissa Mayer (executiva de dados)'
+    ],
     careers: [
       'Contador/Auditor',
       'Analista Financeiro',
@@ -587,3 +641,13 @@ export function calculateRIASECProfile(scores: Record<string, number>): string[]
 export function getRIASECType(code: string): RIASECType {
   return riasecTypes[code];
 }
+
+// Configurações de WhatsApp e EAD
+export const WHATSAPP_NUMBER = '5511999999999'; // Substitua pelo seu número
+export const WHATSAPP_MESSAGE = 'Olá! Fiz o teste vocacional RIASEC e gostaria de receber os ebooks e aula gratuita sobre carreira e formação. Pode me ajudar?';
+
+export const EAD_ADVENTISTA_INFO = {
+  name: 'EAD Adventista',
+  description: 'Plataforma de educação a distância com cursos alinhados a diferentes perfis profissionais',
+  website: 'https://ead.adventista.org.br'
+};

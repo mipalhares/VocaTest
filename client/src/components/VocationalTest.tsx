@@ -5,8 +5,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { ArrowLeft, Download, RotateCcw } from 'lucide-react';
-import { questions, riasecTypes, calculateRIASECProfile } from '@/lib/riasecData';
+import { ArrowLeft, Download, RotateCcw, MessageCircle } from 'lucide-react';
+import { questions, riasecTypes, calculateRIASECProfile, WHATSAPP_NUMBER, WHATSAPP_MESSAGE, EAD_ADVENTISTA_INFO } from '@/lib/riasecData';
 
 interface VocationalTestProps {
   onBack: () => void;
@@ -150,6 +150,7 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
           <div class="footer">
             <p>Teste Vocacional RIASEC - VocaTest 2026</p>
             <p>Resultado gerado em ${new Date().toLocaleString('pt-BR')}</p>
+            <p>Compartilhado com ${EAD_ADVENTISTA_INFO.name} para fins educacionais</p>
           </div>
         </body>
       </html>
@@ -164,6 +165,13 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
     link.click();
     document.body.removeChild(link);
     window.URL.revokeObjectURL(url);
+  };
+
+  const openWhatsApp = () => {
+    const message = `${WHATSAPP_MESSAGE}\n\nMeu perfil: ${primaryType.name} (${primaryType.code})\nNome: ${userData.name}\nEmail: ${userData.email}`;
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+    window.open(whatsappUrl, '_blank');
   };
 
   // Form Step
@@ -212,7 +220,7 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
                 {formErrors.phone && <p className="text-red-500 text-sm mt-1">{formErrors.phone}</p>}
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-4 bg-slate-700/50 p-4 rounded-lg border border-slate-600">
                 <div className="flex items-start gap-3">
                   <Checkbox
                     id="lgpd"
@@ -221,9 +229,12 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
                     className="mt-1"
                   />
                   <div className="flex-1">
-                    <Label htmlFor="lgpd" className="text-slate-200 cursor-pointer">
-                      Aceito os termos de LGPD e Política de Privacidade *
+                    <Label htmlFor="lgpd" className="text-slate-200 cursor-pointer font-semibold">
+                      Aceito os termos de LGPD, Política de Privacidade e Compartilhamento de Dados *
                     </Label>
+                    <p className="text-slate-400 text-sm mt-1 mb-2">
+                      Meus dados serão compartilhados com a {EAD_ADVENTISTA_INFO.name} para fins educacionais e de orientação profissional.
+                    </p>
                     <Button
                       variant="link"
                       onClick={() => setShowLGPD(true)}
@@ -235,16 +246,18 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
                 </div>
                 {formErrors.lgpd && <p className="text-red-500 text-sm">{formErrors.lgpd}</p>}
 
-                <div className="flex items-start gap-3">
-                  <Checkbox
-                    id="communications"
-                    checked={acceptCommunications}
-                    onCheckedChange={(checked) => setAcceptCommunications(checked as boolean)}
-                    className="mt-1"
-                  />
-                  <Label htmlFor="communications" className="text-slate-200 cursor-pointer">
-                    Desejo receber informações sobre cursos e oportunidades profissionais alinhadas com meu perfil
-                  </Label>
+                <div className="border-t border-slate-600 pt-4">
+                  <div className="flex items-start gap-3">
+                    <Checkbox
+                      id="communications"
+                      checked={acceptCommunications}
+                      onCheckedChange={(checked) => setAcceptCommunications(checked as boolean)}
+                      className="mt-1"
+                    />
+                    <Label htmlFor="communications" className="text-slate-200 cursor-pointer">
+                      Desejo receber informações sobre cursos, ebooks e aulas gratuitas sobre carreira e formação profissional
+                    </Label>
+                  </div>
                 </div>
               </div>
 
@@ -269,35 +282,39 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
             <div className="space-y-4 text-slate-300 text-sm">
               <div>
                 <h3 className="font-semibold text-white mb-2">1. Coleta de Dados</h3>
-                <p>Coletamos apenas seu nome completo, email e telefone para fins de contato e personalização do resultado.</p>
+                <p>Coletamos seu nome completo, email e telefone para fins de contato, personalização do resultado e orientação profissional.</p>
               </div>
               <div>
                 <h3 className="font-semibold text-white mb-2">2. Base Legal</h3>
-                <p>O tratamento de seus dados é baseado no seu consentimento explícito, conforme artigo 7º da LGPD.</p>
+                <p>O tratamento de seus dados é baseado no seu consentimento explícito, conforme artigo 7º da Lei Geral de Proteção de Dados (LGPD).</p>
               </div>
               <div>
-                <h3 className="font-semibold text-white mb-2">3. Uso dos Dados</h3>
-                <p>Seus dados serão utilizados para enviar o resultado do teste e, se autorizado, informações sobre cursos e oportunidades profissionais.</p>
+                <h3 className="font-semibold text-white mb-2">3. Compartilhamento de Dados com EAD Adventista</h3>
+                <p>Seus dados (nome, email e telefone) serão compartilhados com a {EAD_ADVENTISTA_INFO.name} para fins educacionais, orientação vocacional e recomendação de cursos alinhados com seu perfil RIASEC. Você poderá receber comunicações sobre cursos, ebooks e oportunidades de aprendizado.</p>
               </div>
               <div>
-                <h3 className="font-semibold text-white mb-2">4. Compartilhamento</h3>
-                <p>Seus dados não serão compartilhados com terceiros sem seu consentimento explícito.</p>
+                <h3 className="font-semibold text-white mb-2">4. Uso dos Dados</h3>
+                <p>Seus dados serão utilizados para: (a) enviar o resultado do teste vocacional; (b) compartilhar com a {EAD_ADVENTISTA_INFO.name}; (c) se autorizado, enviar informações sobre cursos, ebooks gratuitos e aulas sobre carreira e formação profissional.</p>
               </div>
               <div>
-                <h3 className="font-semibold text-white mb-2">5. Segurança</h3>
-                <p>Implementamos medidas técnicas e administrativas para proteger seus dados contra acesso não autorizado.</p>
+                <h3 className="font-semibold text-white mb-2">5. Comunicações Opcionais</h3>
+                <p>Se você aceitar a opção de receber comunicações, poderá receber emails e mensagens sobre cursos, ebooks exclusivos, aulas gratuitas e oportunidades profissionais alinhadas com seu perfil. Você pode cancelar a qualquer momento.</p>
               </div>
               <div>
-                <h3 className="font-semibold text-white mb-2">6. Seus Direitos</h3>
-                <p>Você tem direito de acessar, corrigir ou solicitar a exclusão de seus dados a qualquer momento.</p>
+                <h3 className="font-semibold text-white mb-2">6. Segurança</h3>
+                <p>Implementamos medidas técnicas e administrativas para proteger seus dados contra acesso não autorizado, alteração ou destruição.</p>
               </div>
               <div>
-                <h3 className="font-semibold text-white mb-2">7. Retenção de Dados</h3>
-                <p>Seus dados serão armazenados pelo período necessário para cumprir as finalidades descritas, ou conforme exigido por lei.</p>
+                <h3 className="font-semibold text-white mb-2">7. Seus Direitos</h3>
+                <p>Você tem direito de: acessar seus dados, corrigir informações incorretas, solicitar a exclusão de seus dados, revogar seu consentimento a qualquer momento, e receber informações sobre como seus dados estão sendo utilizados.</p>
               </div>
               <div>
-                <h3 className="font-semibold text-white mb-2">8. Contato</h3>
-                <p>Para dúvidas sobre privacidade, entre em contato: contato@vocatest.com</p>
+                <h3 className="font-semibold text-white mb-2">8. Retenção de Dados</h3>
+                <p>Seus dados serão armazenados pelo período necessário para cumprir as finalidades descritas, ou conforme exigido por lei. Você pode solicitar a exclusão a qualquer momento.</p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-white mb-2">9. Contato</h3>
+                <p>Para dúvidas sobre privacidade, direitos ou para revogar seu consentimento, entre em contato: contato@vocatest.com</p>
               </div>
             </div>
           </DialogContent>
@@ -483,6 +500,19 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
         {/* Inspiring Message */}
         <Card className="bg-slate-700/50 border-slate-600 p-8 text-center mb-8">
           <p className="text-xl text-slate-200 italic">{primaryType.inspiringMessage}</p>
+        </Card>
+
+        {/* WhatsApp CTA */}
+        <Card className="bg-gradient-to-r from-green-500/20 to-green-600/20 border-green-500/50 p-8 mb-8 text-center">
+          <h3 className="text-2xl font-bold text-white mb-3">🎁 Receba Ebooks e Aula Gratuita!</h3>
+          <p className="text-slate-200 mb-6">Clique no botão abaixo para entrar em contato via WhatsApp e garantir seus ebooks exclusivos sobre carreira e formação profissional, além de uma aula gratuita personalizada.</p>
+          <Button
+            onClick={openWhatsApp}
+            className="bg-green-500 hover:bg-green-600 text-white font-bold px-8 text-lg h-12"
+          >
+            <MessageCircle className="w-5 h-5 mr-2" />
+            Chamar no WhatsApp
+          </Button>
         </Card>
 
         {/* CTA */}
