@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { ArrowRight, CheckCircle2, Sparkles, TrendingUp, Users, Zap } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Sparkles, TrendingUp, Users, Zap, Lock } from 'lucide-react';
+import { useLocation } from 'wouter';
 import VocationalTest from '@/components/VocationalTest';
 
 export default function Home() {
   const [showTest, setShowTest] = useState(false);
+  const [, setLocation] = useLocation();
 
   if (showTest) {
     return <VocationalTest onBack={() => setShowTest(false)} />;
@@ -24,12 +26,23 @@ export default function Home() {
             />
             <span className="font-display text-xl font-bold text-amber-400">VocaTest</span>
           </div>
-          <Button 
-            onClick={() => setShowTest(true)}
-            className="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold"
-          >
-            Fazer Teste
-          </Button>
+          <div className="flex items-center gap-3">
+            <Button 
+              onClick={() => setShowTest(true)}
+              className="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold"
+            >
+              Fazer Teste
+            </Button>
+            <Button 
+              onClick={() => setLocation('/admin-login')}
+              variant="outline"
+              size="sm"
+              className="border-slate-600 text-slate-200 hover:bg-slate-800 flex items-center gap-2"
+            >
+              <Lock className="w-4 h-4" />
+              Painel ADM
+            </Button>
+          </div>
         </div>
       </nav>
 
