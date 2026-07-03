@@ -23,7 +23,9 @@ export interface UserProfileData {
 }
 
 export default function VocationalTest({ onBack }: VocationalTestProps) {
-  const [step, setStep] = useState<'company' | 'form' | 'test' | 'results'>('company');
+  const [step, setStep] = useState<'password' | 'company' | 'form' | 'test' | 'results'>('password');
+  const [passwordInput, setPasswordInput] = useState('');
+  const [passwordError, setPasswordError] = useState('');
   const [authorizeCompanyShare, setAuthorizeCompanyShare] = useState(false);
   const [userData, setUserData] = useState<UserProfileData>({
     name: '',
@@ -44,6 +46,18 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
   const [acceptCommunications, setAcceptCommunications] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [randomCharacters, setRandomCharacters] = useState<string[]>([]);
+
+  const handlePasswordSubmit = () => {
+    // Validar senha - aqui você pode adicionar lógica de validação
+    // Por enquanto, qualquer senha não vazia é aceita
+    // Depois será integrado com backend para validar por empresa
+    if (!passwordInput.trim()) {
+      setPasswordError('Por favor, digite a senha');
+      return;
+    }
+    setPasswordError('');
+    setStep('company');
+  };
 
   const handleCompanySelection = () => {
     if (!userData.partnerCompanyName.trim() || !authorizeCompanyShare) {
@@ -146,6 +160,44 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
       setStep('results');
     }
   };
+
+  // Password Step
+  if (step === 'password') {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
+        <Card className="w-full max-w-md bg-slate-800 border-slate-700">
+          <div className="p-8">
+            <h1 className="text-3xl font-bold text-white mb-2 text-center">Teste Vocacional</h1>
+            <p className="text-slate-400 mb-8 text-center">Digite a senha para acessar o teste</p>
+
+            <div className="mb-6">
+              <Label className="text-slate-200 mb-2 block">Senha de Acesso *</Label>
+              <Input
+                type="password"
+                placeholder="Digite a senha"
+                value={passwordInput}
+                onChange={(e) => {
+                  setPasswordInput(e.target.value);
+                  if (passwordError) setPasswordError('');
+                }}
+                onKeyPress={(e) => e.key === 'Enter' && handlePasswordSubmit()}
+                className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 h-12"
+              />
+              {passwordError && <p className="text-red-500 text-sm mt-2">{passwordError}</p>}
+              <p className="text-slate-500 text-sm mt-2">Cada empresa parceira possui uma senha única</p>
+            </div>
+
+            <Button
+              onClick={handlePasswordSubmit}
+              className="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold h-12"
+            >
+              Acessar Teste
+            </Button>
+          </div>
+        </Card>
+      </div>
+    );
+  }
 
   // Company Selection Step
   if (step === 'company') {
@@ -576,11 +628,12 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
             </Button>
             <Button
               onClick={() => {
-                setStep('company');
+                setStep('password');
                 setCurrentQuestion(0);
                 setSelectedAnswers([]);
                 setScores({ R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 });
                 setAuthorizeCompanyShare(false);
+                setPasswordInput('');
               }}
               variant="outline"
               className="border-slate-600 text-slate-200 hover:bg-slate-800"
