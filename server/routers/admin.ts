@@ -5,7 +5,12 @@ import {
   getTestResultsByCompanyId, 
   getAllTestResults,
   createPartnerCompany,
-  validatePartnerPassword 
+  validatePartnerPassword,
+  getTestCountByCompany,
+  getMonthlyTestStats,
+  getRiasecDistribution,
+  getConversionStats,
+  getDemographicStats
 } from "../db";
 
 export const adminRouter = router({
@@ -50,4 +55,25 @@ export const adminRouter = router({
       }
       return await createPartnerCompany(input.name, input.password, input.description);
     }),
+
+  // Analytics endpoints
+  getTestCountByCompany: publicProcedure.query(async () => {
+    return await getTestCountByCompany();
+  }),
+
+  getMonthlyStats: publicProcedure.query(async () => {
+    return await getMonthlyTestStats();
+  }),
+
+  getRiasecDistribution: publicProcedure.query(async () => {
+    return await getRiasecDistribution();
+  }),
+
+  getConversionStats: publicProcedure.query(async () => {
+    return await getConversionStats();
+  }),
+
+  getDemographicStats: publicProcedure.query(async () => {
+    return await getDemographicStats();
+  }),
 });

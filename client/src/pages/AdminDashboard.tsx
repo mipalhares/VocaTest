@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Download, Plus, Eye, EyeOff } from 'lucide-react';
+import { Download, Plus, Eye, EyeOff, BarChart3, Users, TrendingUp, CheckCircle } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
+import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 export default function AdminDashboard() {
   const [selectedCompanyId, setSelectedCompanyId] = useState<number | null>(null);
@@ -17,6 +18,13 @@ export default function AdminDashboard() {
     { enabled: !!selectedCompanyId }
   );
 
+  // Analytics queries
+  const { data: testCountByCompany = [] } = trpc.admin.getTestCountByCompany.useQuery();
+  const { data: monthlyStats = [] } = trpc.admin.getMonthlyStats.useQuery();
+  const { data: riasecDistribution = {} } = trpc.admin.getRiasecDistribution.useQuery();
+  const { data: conversionStats = { total: 0, acceptedCommunications: 0, acceptedLGPD: 0 } } = trpc.admin.getConversionStats.useQuery();
+  const { data: demographicStats = {} } = trpc.admin.getDemographicStats.useQuery();
+
   // Mutations
   const createCompanyMutation = trpc.admin.createCompany.useMutation();
 
@@ -29,7 +37,6 @@ export default function AdminDashboard() {
       });
       setNewCompanyName('');
       setNewCompanyPassword('');
-      // Refetch companies
     } catch (error) {
       console.error('Error creating company:', error);
     }
@@ -92,15 +99,159 @@ export default function AdminDashboard() {
     link.click();
   };
 
+  // Prepare chart data
+  const riasecChartData = Object.entries(riasecDistribution).map(([profile, count]) => ({
+    name: profile,
+    value: count as number,
+  }));
+
+  const demographicAgeData = demographicStats.ageRange 
+    ? Object.entries(demographicStats.ageRange).map(([age, count]) => ({
+        name: age,
+        count: count as number,
+      }))
+    : [];
+
+  const COLORS = ['#EA580C', '#2563EB', '#A855F7', '#10B981', '#F59E0B', '#64748B'];
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Painel Admin - Teste Vocacional</h1>
-          <p className="text-slate-400">Gerenciar empresas parceiras e visualizar resultados dos testes</p>
+          <h1 className="text-4xl font-bold text-white mb-2">Painel Administrativo</h1>
+          <p className="text-slate-400">Gerenciar empresas, visualizar métricas e baixar dados</p>
         </div>
 
+        {/* Metrics Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+          <Card className="bg-slate-700/50 border-slate-600 p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-slate-400 text-sm">Total de Testes</p>
+                <p className="text-3xl font-bold text-white">{conversionStats.total}</p>
+              </div>
+              <BarChart3 className="w-12 h-12 text-amber-500 opacity-50" />
+            </div>
+          </Card>
+
+          <Card className="bg-slate-700/50 border-slate-600 p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-slate-400 text-sm">Empresas Parceiras</p>
+                <p className="text-3xl font-bold text-white">{companies.length}</p>
+              </div>
+              <Users className="w-12 h-12 text-blue-500 opacity-50" />
+            </div>
+          </Card>
+
+          <Card className="bg-slate-700/50 border-slate-600 p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-slate-400 text-sm">Taxa de Comunicações</p>
+                <p className="text-3xl font-bold text-white">{conversionStats.communicationRate}%</p>
+              </div>
+              <TrendingUp className="w-12 h-12 text-green-500 opacity-50" />
+            </div>
+          </Card>
+
+          <Card className="bg-slate-700/50 border-slate-600 p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-slate-400 text-sm">LGPD Aceito</p>
+                <p className="text-3xl font-bold text-white">{conversionStats.lgpdRate}%</p>
+              </div>
+              <CheckCircle className="w-12 h-12 text-purple-500 opacity-50" />
+            </div>
+          </Card>
+        </div>
+
+        {/* Charts Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          {/* Monthly Stats Chart */}
+          <Card className="bg-slate-700/50 border-slate-600 p-6">
+            <h2 className="text-xl font-semibold text-white mb-4">Testes por Mês</h2>
+            {monthlyStats.length > 0 ? (
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart data={monthlyStats}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#475569" />
+                  <XAxis dataKey="month" stroke="#94a3b8" />
+                  <YAxis stroke="#94a3b8" />
+                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569' }} />
+                  <Line type="monotone" dataKey="count" stroke="#F59E0B" strokeWidth={2} />
+                </LineChart>
+              </ResponsiveContainer>
+            ) : (
+              <p className="text-slate-400">Sem dados</p>
+            )}
+          </Card>
+
+          {/* RIASEC Distribution */}
+          <Card className="bg-slate-700/50 border-slate-600 p-6">
+            <h2 className="text-xl font-semibold text-white mb-4">Distribuição RIASEC</h2>
+            {riasecChartData.length > 0 ? (
+              <ResponsiveContainer width="100%" height={300}>
+                <PieChart>
+                  <Pie
+                    data={riasecChartData}
+                    cx="50%"
+                    cy="50%"
+                    labelLine={false}
+                    label={({ name, value }) => `${name}: ${value}`}
+                    outerRadius={80}
+                    fill="#8884d8"
+                    dataKey="value"
+                  >
+                    {riasecChartData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+            ) : (
+              <p className="text-slate-400">Sem dados</p>
+            )}
+          </Card>
+
+          {/* Tests by Company */}
+          <Card className="bg-slate-700/50 border-slate-600 p-6">
+            <h2 className="text-xl font-semibold text-white mb-4">Testes por Empresa</h2>
+            {testCountByCompany.length > 0 ? (
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={testCountByCompany}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#475569" />
+                  <XAxis dataKey="companyName" stroke="#94a3b8" />
+                  <YAxis stroke="#94a3b8" />
+                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569' }} />
+                  <Bar dataKey="count" fill="#F59E0B" />
+                </BarChart>
+              </ResponsiveContainer>
+            ) : (
+              <p className="text-slate-400">Sem dados</p>
+            )}
+          </Card>
+
+          {/* Age Distribution */}
+          <Card className="bg-slate-700/50 border-slate-600 p-6">
+            <h2 className="text-xl font-semibold text-white mb-4">Distribuição por Idade</h2>
+            {demographicAgeData.length > 0 ? (
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={demographicAgeData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#475569" />
+                  <XAxis dataKey="name" stroke="#94a3b8" />
+                  <YAxis stroke="#94a3b8" />
+                  <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #475569' }} />
+                  <Bar dataKey="count" fill="#2563EB" />
+                </BarChart>
+              </ResponsiveContainer>
+            ) : (
+              <p className="text-slate-400">Sem dados</p>
+            )}
+          </Card>
+        </div>
+
+        {/* Main Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Left Sidebar - Companies */}
           <div className="lg:col-span-1">
@@ -110,7 +261,7 @@ export default function AdminDashboard() {
               {companiesLoading ? (
                 <p className="text-slate-400">Carregando...</p>
               ) : (
-                <div className="space-y-2 mb-6">
+                <div className="space-y-2 mb-6 max-h-96 overflow-y-auto">
                   {companies.map((company) => (
                     <button
                       key={company.id}
@@ -122,7 +273,9 @@ export default function AdminDashboard() {
                       }`}
                     >
                       <div className="font-semibold">{company.name}</div>
-                      <div className="text-xs opacity-75">ID: {company.id}</div>
+                      <div className="text-xs opacity-75">
+                        {testCountByCompany.find(c => c.companyId === company.id)?.count || 0} testes
+                      </div>
                     </button>
                   ))}
                 </div>

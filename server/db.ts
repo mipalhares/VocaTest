@@ -215,3 +215,122 @@ export async function getAllTestResults(): Promise<TestResult[]> {
     return [];
   }
 }
+
+// Analytics queries
+export async function getTestCountByCompany() {
+  const db = await getDb();
+  if (!db) return [];
+
+  try {
+    const results = await db.select().from(testResults);
+    const counts = new Map<number, { companyName: string; count: number; companyId: number }>();
+
+    for (const result of results) {
+      if (!counts.has(result.companyId)) {
+        counts.set(result.companyId, {
+          companyId: result.companyId,
+          companyName: result.partnerCompanyName,
+          count: 0,
+        });
+      }
+      const current = counts.get(result.companyId)!;
+      current.count++;
+    }
+
+    return Array.from(counts.values());
+  } catch (error) {
+    console.error("[Database] Failed to get test count by company:", error);
+    return [];
+  }
+}
+
+export async function getMonthlyTestStats() {
+  const db = await getDb();
+  if (!db) return [];
+
+  try {
+    const results = await db.select().from(testResults);
+    const stats = new Map<string, number>();
+
+    for (const result of results) {
+      const date = new Date(result.createdAt);
+      const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+      stats.set(monthKey, (stats.get(monthKey) || 0) + 1);
+    }
+
+    return Array.from(stats.entries())
+      .map(([month, count]) => ({ month, count }))
+      .sort((a, b) => a.month.localeCompare(b.month));
+  } catch (error) {
+    console.error("[Database] Failed to get monthly stats:", error);
+    return [];
+  }
+}
+
+export async function getRiasecDistribution() {
+  const db = await getDb();
+  if (!db) return {};
+
+  try {
+    const results = await db.select().from(testResults);
+    const distribution: Record<string, number> = {};
+
+    for (const result of results) {
+      const profile = result.riasecProfile;
+      distribution[profile] = (distribution[profile] || 0) + 1;
+    }
+
+    return distribution;
+  } catch (error) {
+    console.error("[Database] Failed to get RIASEC distribution:", error);
+    return {};
+  }
+}
+
+export async function getConversionStats() {
+  const db = await getDb();
+  if (!db) return { total: 0, acceptedCommunications: 0, acceptedLGPD: 0 };
+
+  try {
+    const results = await db.select().from(testResults);
+    const total = results.length;
+    const acceptedCommunications = results.filter(r => r.acceptedCommunications).length;
+    const acceptedLGPD = results.filter(r => r.acceptedLGPD).length;
+
+    return {
+      total,
+      acceptedCommunications,
+      acceptedLGPD,
+      communicationRate: total > 0 ? (acceptedCommunications / total * 100).toFixed(1) : '0',
+      lgpdRate: total > 0 ? (acceptedLGPD / total * 100).toFixed(1) : '0',
+    };
+  } catch (error) {
+    console.error("[Database] Failed to get conversion stats:", error);
+    return { total: 0, acceptedCommunications: 0, acceptedLGPD: 0 };
+  }
+}
+
+export async function getDemographicStats() {
+  const db = await getDb();
+  if (!db) return {};
+
+  try {
+    const results = await db.select().from(testResults);
+    const stats: Record<string, Record<string, number>> = {
+      ageRange: {},
+      education: {},
+      employment: {},
+    };
+
+    for (const result of results) {
+      stats.ageRange[result.ageRange] = (stats.ageRange[result.ageRange] || 0) + 1;
+      stats.education[result.education] = (stats.education[result.education] || 0) + 1;
+      stats.employment[result.employment] = (stats.employment[result.employment] || 0) + 1;
+    }
+
+    return stats;
+  } catch (error) {
+    console.error("[Database] Failed to get demographic stats:", error);
+    return {};
+  }
+}
