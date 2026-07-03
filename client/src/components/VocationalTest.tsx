@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ArrowLeft, Download, RotateCcw, MessageCircle } from 'lucide-react';
 import { questions, riasecTypes, calculateRIASECProfile, WHATSAPP_NUMBER, WHATSAPP_MESSAGE, EAD_ADVENTISTA_INFO, partnerCompanies, getRandomCharacters } from '@/lib/riasecData';
+import { trpc } from '@/lib/trpc';
 
 interface VocationalTestProps {
   onBack: () => void;
@@ -24,6 +25,7 @@ export interface UserProfileData {
 
 export default function VocationalTest({ onBack }: VocationalTestProps) {
   const [step, setStep] = useState<'password' | 'company' | 'form' | 'test' | 'results'>('password');
+  const saveResultMutation = trpc.admin.saveTestResult.useMutation();
   const [passwordInput, setPasswordInput] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [authorizeCompanyShare, setAuthorizeCompanyShare] = useState(false);
@@ -133,7 +135,7 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
     });
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     const question = questions[currentQuestion];
     const newScores = { ...scores };
 
@@ -157,6 +159,23 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
       const primaryType = riasecTypes[profileCodes[0]];
       const randomChars = getRandomCharacters(primaryType.similarCharacters, 3);
       setRandomCharacters(randomChars);
+      
+      // Save test result to database
+      saveResultMutation.mutate({
+        name: userData.name,
+        email: userData.email,
+        phone: userData.phone,
+        partnerCompanyName: userData.partnerCompanyName,
+        ageRange: userData.ageRange,
+        education: userData.education,
+        employment: userData.employment,
+        riasecProfile: profileCodes.join(''),
+        scores: newScores,
+        acceptedLGPD: acceptLGPD,
+        acceptedCommunications: acceptCommunications,
+        companyId: 1, // Default to O Indicador for now
+      })
+      
       setStep('results');
     }
   };

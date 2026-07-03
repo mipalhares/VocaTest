@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { eq } from "drizzle-orm";
 import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
 import { 
   getAllPartnerCompanies, 
@@ -10,7 +11,8 @@ import {
   getMonthlyTestStats,
   getRiasecDistribution,
   getConversionStats,
-  getDemographicStats
+  getDemographicStats,
+  saveTestResult
 } from "../db";
 
 export const adminRouter = router({
@@ -40,6 +42,26 @@ export const adminRouter = router({
     .mutation(async ({ input }) => {
       const isValid = await validatePartnerPassword(input.companyId, input.password);
       return { isValid };
+    }),
+
+  // Save test result
+  saveTestResult: publicProcedure
+    .input(z.object({
+      name: z.string(),
+      email: z.string(),
+      phone: z.string(),
+      partnerCompanyName: z.string(),
+      ageRange: z.string(),
+      education: z.string(),
+      employment: z.string(),
+      riasecProfile: z.string(),
+      scores: z.record(z.string(), z.number()),
+      acceptedLGPD: z.boolean(),
+      acceptedCommunications: z.boolean(),
+      companyId: z.number(),
+    }))
+    .mutation(async ({ input }) => {
+      return await saveTestResult(input);
     }),
 
   // Create new partner company (admin only)
