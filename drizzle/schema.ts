@@ -54,9 +54,21 @@ export const testResults = mysqlTable("test_results", {
   scores: json("scores").notNull(), // {R: 10, I: 15, A: 8, S: 5, E: 12, C: 9}
   acceptedLGPD: int("acceptedLGPD").notNull(),
   acceptedCommunications: int("acceptedCommunications").notNull(),
+  whatsappClicked: int("whatsappClicked").default(0).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 
 export type TestResult = typeof testResults.$inferSelect;
 export type InsertTestResult = typeof testResults.$inferInsert;
+
+// WhatsApp Clicks Tracking Table
+export const whatsappClicks = mysqlTable("whatsapp_clicks", {
+  id: int("id").autoincrement().primaryKey(),
+  testResultId: int("testResultId").notNull(),
+  companyId: int("companyId").notNull(),
+  clickedAt: timestamp("clickedAt").defaultNow().notNull(),
+});
+
+export type WhatsappClick = typeof whatsappClicks.$inferSelect;
+export type InsertWhatsappClick = typeof whatsappClicks.$inferInsert;

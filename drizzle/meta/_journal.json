@@ -8,6 +8,13 @@
       "when": 1783106789866,
       "tag": "0000_futuristic_warpath",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1783109679475,
+      "tag": "0001_first_vapor",
+      "breakpoints": true
     }
   ]
 }

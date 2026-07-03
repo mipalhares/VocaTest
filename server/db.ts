@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, partnerCompanies, testResults, PartnerCompany, TestResult } from "../drizzle/schema";
+import { InsertUser, users, partnerCompanies, testResults, PartnerCompany, TestResult, whatsappClicks } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -332,5 +332,45 @@ export async function getDemographicStats() {
   } catch (error) {
     console.error("[Database] Failed to get demographic stats:", error);
     return {};
+  }
+}
+
+// WhatsApp Click tracking
+export async function trackWhatsappClick(testResultId: number, companyId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  try {
+    await db.insert(whatsappClicks).values({
+      testResultId,
+      companyId,
+    });
+    
+    // Update test result to mark whatsappClicked
+    await db.update(testResults)
+      .set({ whatsappClicked: 1 })
+      .where(eq(testResults.id, testResultId));
+      
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to track WhatsApp click:", error);
+    throw error;
+  }
+}
+
+export async function getWhatsappClicksByCompany(companyId: number) {
+  const db = await getDb();
+  if (!db) return 0;
+
+  try {
+    const results = await db.select().from(testResults)
+      .where(and(
+        eq(testResults.companyId, companyId),
+        eq(testResults.whatsappClicked, 1)
+      ));
+    return results.length;
+  } catch (error) {
+    console.error("[Database] Failed to get WhatsApp clicks:", error);
+    return 0;
   }
 }

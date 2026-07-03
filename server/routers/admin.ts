@@ -12,7 +12,9 @@ import {
   getRiasecDistribution,
   getConversionStats,
   getDemographicStats,
-  saveTestResult
+  saveTestResult,
+  trackWhatsappClick,
+  getWhatsappClicksByCompany
 } from "../db";
 
 export const adminRouter = router({
@@ -62,6 +64,25 @@ export const adminRouter = router({
     }))
     .mutation(async ({ input }) => {
       return await saveTestResult(input);
+    }),
+
+  // Track WhatsApp click
+  trackWhatsappClick: publicProcedure
+    .input(z.object({
+      testResultId: z.number(),
+      companyId: z.number(),
+    }))
+    .mutation(async ({ input }) => {
+      return await trackWhatsappClick(input.testResultId, input.companyId);
+    }),
+
+  // Get WhatsApp clicks by company
+  getWhatsappClicksByCompany: publicProcedure
+    .input(z.object({
+      companyId: z.number(),
+    }))
+    .query(async ({ input }) => {
+      return await getWhatsappClicksByCompany(input.companyId);
     }),
 
   // Create new partner company (admin only)
