@@ -25,6 +25,9 @@ export interface UserProfileData {
 
 export default function VocationalTest({ onBack }: VocationalTestProps) {
   const [step, setStep] = useState<'password' | 'company' | 'form' | 'test' | 'results'>('password');
+  const { data: companies = [] } = trpc.admin.getCompanies.useQuery();
+  const validatePasswordMutation = trpc.admin.validatePassword.useMutation();
+  const trackWhatsappClickMutation = trpc.admin.trackWhatsappClick.useMutation();
   const saveResultMutation = trpc.admin.saveTestResult.useMutation();
   const [passwordInput, setPasswordInput] = useState('');
   const [passwordError, setPasswordError] = useState('');
