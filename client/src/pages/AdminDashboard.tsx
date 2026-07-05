@@ -21,6 +21,10 @@ export default function AdminDashboard() {
   // Analytics queries
   const { data: testCountByCompany = [] } = trpc.admin.getTestCountByCompany.useQuery();
   const { data: conversionStats = { total: 0, acceptedCommunications: 0, acceptedLGPD: 0 } } = trpc.admin.getConversionStats.useQuery();
+  const { data: whatsappClicksByCompany = 0 } = trpc.admin.getWhatsappClicksByCompany.useQuery(
+    { companyId: selectedCompanyId || 0 },
+    { enabled: !!selectedCompanyId }
+  );
 
   // Mutations
   const createCompanyMutation = trpc.admin.createCompany.useMutation();
@@ -226,7 +230,10 @@ export default function AdminDashboard() {
             {selectedCompanyId ? (
               <Card className="bg-slate-700/50 border-slate-600 p-6">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-xl font-semibold text-white">Dados da Empresa</h2>
+                  <div>
+                    <h2 className="text-xl font-semibold text-white">Dados da Empresa</h2>
+                    <p className="text-sm text-slate-400 mt-1">{results.length} testes | {whatsappClicksByCompany} chamaram no WhatsApp</p>
+                  </div>
                   <Button
                     onClick={() => exportToCSV()}
                     className="bg-green-600 hover:bg-green-700 text-white font-semibold"

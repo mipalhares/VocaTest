@@ -51,17 +51,42 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
   const [acceptCommunications, setAcceptCommunications] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [randomCharacters, setRandomCharacters] = useState<string[]>([]);
+  const [testResultId, setTestResultId] = useState<number | null>(null);
 
-  const handlePasswordSubmit = () => {
-    // Validar senha - aqui você pode adicionar lógica de validação
-    // Por enquanto, qualquer senha não vazia é aceita
-    // Depois será integrado com backend para validar por empresa
+  const handlePasswordSubmit = async () => {
     if (!passwordInput.trim()) {
       setPasswordError('Por favor, digite a senha');
       return;
     }
-    setPasswordError('');
-    setStep('company');
+    
+    try {
+      setPasswordError('Validando senha...');
+      let isValid = false;
+      
+      for (const company of companies) {
+        try {
+          const result = await validatePasswordMutation.mutateAsync({
+            companyId: company.id,
+            password: passwordInput.trim(),
+          });
+          if (result) {
+            isValid = true;
+            break;
+          }
+        } catch (error) {
+          // Continue to next company
+        }
+      }
+      
+      if (isValid) {
+        setPasswordError('');
+        setStep('company');
+      } else {
+        setPasswordError('Senha incorreta. Tente novamente.');
+      }
+    } catch (error) {
+      setPasswordError('Erro ao validar senha. Tente novamente.');
+    }
   };
 
   const handleCompanySelection = () => {
@@ -164,22 +189,32 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
       setRandomCharacters(randomChars);
       
       // Save test result to database
-      saveResultMutation.mutate({
-        name: userData.name,
-        email: userData.email,
-        phone: userData.phone,
-        partnerCompanyName: userData.partnerCompanyName,
-        ageRange: userData.ageRange,
-        education: userData.education,
-        employment: userData.employment,
-        riasecProfile: profileCodes.join(''),
-        scores: newScores,
-        acceptedLGPD: acceptLGPD,
-        acceptedCommunications: acceptCommunications,
-        companyId: 1, // Default to O Indicador for now
-      })
-      
-      setStep('results');
+      const company = companies.find(c => c.name === userData.partnerCompanyName);
+      if (company) {
+        saveResultMutation.mutate({
+          name: userData.name,
+          email: userData.email,
+          phone: userData.phone,
+          partnerCompanyName: userData.partnerCompanyName,
+          ageRange: userData.ageRange,
+          education: userData.education,
+          employment: userData.employment,
+          riasecProfile: profileCodes.join(''),
+          scores: newScores,
+          acceptedLGPD: acceptLGPD,
+          acceptedCommunications: acceptCommunications,
+          companyId: company.id,
+        }, {
+          onSuccess: (result: any) => {
+            if (result && result.id) {
+              setTestResultId(result.id);
+            }
+            setStep('results');
+          }
+        })
+      } else {
+        setStep('results');
+      }
     }
   };
 
@@ -550,7 +585,21 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
   const profileCodes = calculateRIASECProfile(scores);
   const primaryType = riasecTypes[profileCodes[0]];
 
-  const openWhatsApp = () => {
+  const openWhatsApp = async () => {
+    if (testResultId) {
+      try {
+        const company = companies.find(c => c.name === userData.partnerCompanyName);
+        if (company) {
+          await trackWhatsappClickMutation.mutateAsync({
+            testResultId,
+            companyId: company.id,
+          });
+        }
+      } catch (error) {
+        console.error('Error tracking WhatsApp click:', error);
+      }
+    }
+    
     const message = `${WHATSAPP_MESSAGE}\n\n--- Dados do Perfil ---\nPerfil: ${primaryType.name} (${primaryType.code})\nNome: ${userData.name}\nEmail: ${userData.email}\nFaixa Etária: ${userData.ageRange}\nEscolaridade: ${userData.education}\nSituação Profissional: ${userData.employment}\nEmpresa Parceira: ${userData.partnerCompanyName}`;
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
