@@ -12,6 +12,7 @@ export default function AdminDashboard() {
   const [newCompanyPassword, setNewCompanyPassword] = useState('');
   const [generatedPassword, setGeneratedPassword] = useState('');
   const [showGeneratedPassword, setShowGeneratedPassword] = useState(false);
+  const [showCompanyPassword, setShowCompanyPassword] = useState<{[key: number]: boolean}>({});
 
   // Queries
   const { data: companies = [], isLoading: companiesLoading } = trpc.admin.getCompanies.useQuery();
@@ -190,19 +191,35 @@ export default function AdminDashboard() {
                             {testCount} testes
                           </div>
                         </button>
-                        {testCount > 0 && (
+                        <div className="flex gap-2">
                           <Button
-                            onClick={() => {
-                              setSelectedCompanyId(company.id);
-                              setTimeout(() => exportToCSV(company.id), 100);
-                            }}
+                            onClick={() => setShowCompanyPassword(prev => ({ ...prev, [company.id]: !prev[company.id] }))}
                             size="sm"
                             variant="outline"
-                            className="w-full text-xs h-8"
+                            className="flex-1 text-xs h-8"
+                            title="Ver senha da empresa"
                           >
-                            <Download className="w-3 h-3 mr-1" />
-                            Baixar CSV
+                            {showCompanyPassword[company.id] ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
                           </Button>
+                          {testCount > 0 && (
+                            <Button
+                              onClick={() => {
+                                setSelectedCompanyId(company.id);
+                                setTimeout(() => exportToCSV(company.id), 100);
+                              }}
+                              size="sm"
+                              variant="outline"
+                              className="flex-1 text-xs h-8"
+                            >
+                              <Download className="w-3 h-3 mr-1" />
+                              CSV
+                            </Button>
+                          )}
+                        </div>
+                        {showCompanyPassword[company.id] && (
+                          <div className="bg-slate-600/30 p-2 rounded text-xs text-slate-200 break-all font-mono">
+                            <span className="text-slate-400">Senha: </span>{company.password}
+                          </div>
                         )}
                       </div>
                     );
