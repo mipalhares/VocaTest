@@ -10,6 +10,8 @@ export default function AdminDashboard() {
   const [showPassword, setShowPassword] = useState(false);
   const [newCompanyName, setNewCompanyName] = useState('');
   const [newCompanyPassword, setNewCompanyPassword] = useState('');
+  const [generatedPassword, setGeneratedPassword] = useState('');
+  const [showGeneratedPassword, setShowGeneratedPassword] = useState(false);
 
   // Queries
   const { data: companies = [], isLoading: companiesLoading } = trpc.admin.getCompanies.useQuery();
@@ -29,6 +31,16 @@ export default function AdminDashboard() {
   // Mutations
   const createCompanyMutation = trpc.admin.createCompany.useMutation();
 
+  const generatePassword = () => {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+    let password = '';
+    for (let i = 0; i < 16; i++) {
+      password += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    setGeneratedPassword(password);
+    setNewCompanyPassword(password);
+  };
+
   const handleCreateCompany = async () => {
     if (!newCompanyName || !newCompanyPassword) return;
     try {
@@ -38,6 +50,7 @@ export default function AdminDashboard() {
       });
       setNewCompanyName('');
       setNewCompanyPassword('');
+      setGeneratedPassword('');
     } catch (error) {
       console.error('Error creating company:', error);
     }
@@ -207,16 +220,36 @@ export default function AdminDashboard() {
                   onChange={(e) => setNewCompanyName(e.target.value)}
                   className="w-full bg-slate-600 text-white px-3 py-2 rounded mb-2 text-sm"
                 />
-                <input
-                  type="text"
-                  placeholder="Senha"
-                  value={newCompanyPassword}
-                  onChange={(e) => setNewCompanyPassword(e.target.value)}
-                  className="w-full bg-slate-600 text-white px-3 py-2 rounded mb-2 text-sm"
-                />
+                <div className="mb-2">
+                  <div className="flex gap-2 mb-2">
+                    <input
+                      type={showGeneratedPassword ? 'text' : 'password'}
+                      placeholder="Senha (gerada automaticamente)"
+                      value={newCompanyPassword}
+                      readOnly
+                      className="flex-1 bg-slate-600 text-white px-3 py-2 rounded text-sm"
+                    />
+                    <Button
+                      onClick={() => setShowGeneratedPassword(!showGeneratedPassword)}
+                      size="sm"
+                      variant="outline"
+                      className="h-9 px-3"
+                    >
+                      {showGeneratedPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </Button>
+                  </div>
+                  <Button
+                    onClick={generatePassword}
+                    variant="outline"
+                    className="w-full text-xs h-8 mb-2"
+                  >
+                    Gerar Senha
+                  </Button>
+                </div>
                 <Button
                   onClick={handleCreateCompany}
-                  className="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold text-sm h-9"
+                  disabled={!newCompanyName || !newCompanyPassword}
+                  className="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold text-sm h-9 disabled:opacity-50"
                 >
                   <Plus className="w-4 h-4 mr-1" />
                   Adicionar
