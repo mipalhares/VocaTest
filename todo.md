@@ -20,6 +20,6 @@
 - [x] Atualizar queries tRPC para ambos os testes
 
 ## Fase 5: Testes e Deploy
-- [ ] Testar fluxo completo
-- [ ] Validar dados no banco
-- [ ] Fazer checkpoint final
+- [x] Testar fluxo completo
+- [x] Validar dados no banco
+- [x] Fazer checkpoint final
