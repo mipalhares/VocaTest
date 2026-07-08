@@ -50,8 +50,10 @@ export const testResults = mysqlTable("test_results", {
   ageRange: varchar("ageRange", { length: 50 }).notNull(),
   education: varchar("education", { length: 100 }).notNull(),
   employment: varchar("employment", { length: 100 }).notNull(),
-  riasecProfile: varchar("riasecProfile", { length: 10 }).notNull(), // ex: "RIA"
-  scores: json("scores").notNull(), // {R: 10, I: 15, A: 8, S: 5, E: 12, C: 9}
+  testType: varchar("testType", { length: 20 }).default("riasec").notNull(), // 'riasec' or 'talentview'
+  riasecProfile: varchar("riasecProfile", { length: 10 }), // ex: "RIA" (optional for talentview)
+  talentviewProfile: varchar("talentviewProfile", { length: 50 }), // ex: "estrategista-inovador" (optional for riasec)
+  scores: json("scores").notNull(), // {R: 10, I: 15, A: 8, S: 5, E: 12, C: 9} or {competencies: {...}, values: {...}, personality: {...}}
   acceptedLGPD: int("acceptedLGPD").notNull(),
   acceptedCommunications: int("acceptedCommunications").notNull(),
   whatsappClicked: int("whatsappClicked").default(0).notNull(),

@@ -162,7 +162,10 @@ export async function saveTestResult(data: {
   ageRange: string;
   education: string;
   employment: string;
-  riasecProfile: string;
+  testType: 'riasec' | 'talentview';
+  riasecProfile?: string;
+  talentviewProfile?: string;
+  talentviewScores?: any;
   scores: Record<string, number>;
   acceptedLGPD: boolean;
   acceptedCommunications: boolean;
@@ -180,8 +183,10 @@ export async function saveTestResult(data: {
       ageRange: data.ageRange,
       education: data.education,
       employment: data.employment,
-      riasecProfile: data.riasecProfile,
-      scores: JSON.stringify(data.scores),
+      testType: data.testType,
+      riasecProfile: data.riasecProfile || null,
+      talentviewProfile: data.talentviewProfile || null,
+      scores: JSON.stringify(data.talentviewScores || data.scores),
       acceptedLGPD: data.acceptedLGPD ? 1 : 0,
       acceptedCommunications: data.acceptedCommunications ? 1 : 0,
     });
@@ -277,7 +282,9 @@ export async function getRiasecDistribution() {
 
     for (const result of results) {
       const profile = result.riasecProfile;
-      distribution[profile] = (distribution[profile] || 0) + 1;
+      if (profile) {
+        distribution[profile] = (distribution[profile] || 0) + 1;
+      }
     }
 
     return distribution;

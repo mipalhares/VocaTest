@@ -1,13 +1,14 @@
-import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { useState } from 'react';
 import { ArrowLeft, Download, RotateCcw, MessageCircle } from 'lucide-react';
 import { questions, riasecTypes, calculateRIASECProfile, WHATSAPP_NUMBER, WHATSAPP_MESSAGE, EAD_ADVENTISTA_INFO, partnerCompanies, getRandomCharacters } from '@/lib/riasecData';
 import { trpc } from '@/lib/trpc';
+import TestSelection from './TestSelection';
 
 interface VocationalTestProps {
   onBack: () => void;
@@ -24,6 +25,7 @@ export interface UserProfileData {
 }
 
 export default function VocationalTest({ onBack }: VocationalTestProps) {
+  const [testType, setTestType] = useState<'riasec' | 'talentview' | null>(null);
   const [step, setStep] = useState<'password' | 'company' | 'form' | 'test' | 'results'>('password');
   const { data: companies = [] } = trpc.admin.getCompanies.useQuery();
   const validatePasswordMutation = trpc.admin.validatePassword.useMutation();
@@ -52,6 +54,16 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [randomCharacters, setRandomCharacters] = useState<string[]>([]);
   const [testResultId, setTestResultId] = useState<number | null>(null);
+
+  // Se testType não foi selecionado, mostrar TestSelection
+  if (testType === null) {
+    return (
+      <TestSelection
+        onSelectTest={(type) => setTestType(type)}
+        onBack={onBack}
+      />
+    );
+  }
 
   const handlePasswordSubmit = async () => {
     if (!passwordInput.trim()) {

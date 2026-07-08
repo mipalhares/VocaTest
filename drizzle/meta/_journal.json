@@ -15,6 +15,13 @@
       "when": 1783109679475,
       "tag": "0001_first_vapor",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1783474282411,
+      "tag": "0002_talented_chameleon",
+      "breakpoints": true
     }
   ]
 }
