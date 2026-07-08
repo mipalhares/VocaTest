@@ -15,9 +15,9 @@
 - [x] Integrar com coleta de dados
 
 ## Fase 4: Backend e Admin
-- [ ] Atualizar schema para armazenar tipo de teste
-- [ ] Integrar resultados Talentview 3D no admin dashboard
-- [ ] Atualizar exportação CSV para ambos os testes
+- [x] Atualizar schema para armazenar tipo de teste
+- [x] Integrar resultados Talentview 3D no admin dashboard
+- [x] Atualizar queries tRPC para ambos os testes
 
 ## Fase 5: Testes e Deploy
 - [ ] Testar fluxo completo

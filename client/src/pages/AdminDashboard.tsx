@@ -303,6 +303,7 @@ export default function AdminDashboard() {
                           <th className="text-left p-3 text-slate-300">Nome</th>
                           <th className="text-left p-3 text-slate-300">Email</th>
                           <th className="text-left p-3 text-slate-300">Telefone</th>
+                          <th className="text-left p-3 text-slate-300">Tipo</th>
                           <th className="text-left p-3 text-slate-300">Perfil</th>
                           <th className="text-left p-3 text-slate-300">WhatsApp</th>
                           <th className="text-left p-3 text-slate-300">Data</th>
@@ -314,7 +315,16 @@ export default function AdminDashboard() {
                             <td className="p-3 text-slate-200">{result.name}</td>
                             <td className="p-3 text-slate-200">{result.email}</td>
                             <td className="p-3 text-slate-200">{result.phone}</td>
-                            <td className="p-3 text-amber-400 font-semibold">{result.riasecProfile}</td>
+                            <td className="p-3">
+                              <span className={`px-2 py-1 rounded text-xs font-semibold ${
+                                result.testType === 'talentview' 
+                                  ? 'bg-blue-500/20 text-blue-300' 
+                                  : 'bg-amber-500/20 text-amber-300'
+                              }`}>
+                                {result.testType === 'talentview' ? 'Talentview 3D' : 'RIASEC'}
+                              </span>
+                            </td>
+                            <td className="p-3 text-amber-400 font-semibold">{result.testType === 'talentview' ? result.talentviewProfile : result.riasecProfile}</td>
                             <td className="p-3">
                               {result.whatsappClicked ? (
                                 <span className="text-green-400">✓ Sim</span>

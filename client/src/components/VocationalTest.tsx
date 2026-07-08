@@ -9,6 +9,7 @@ import { ArrowLeft, Download, RotateCcw, MessageCircle } from 'lucide-react';
 import { questions, riasecTypes, calculateRIASECProfile, WHATSAPP_NUMBER, WHATSAPP_MESSAGE, EAD_ADVENTISTA_INFO, partnerCompanies, getRandomCharacters } from '@/lib/riasecData';
 import { trpc } from '@/lib/trpc';
 import TestSelection from './TestSelection';
+import Talentview3DTest from './Talentview3DTest';
 
 interface VocationalTestProps {
   onBack: () => void;
@@ -211,6 +212,7 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
           ageRange: userData.ageRange,
           education: userData.education,
           employment: userData.employment,
+          testType: 'riasec',
           riasecProfile: profileCodes.join(''),
           scores: newScores,
           acceptedLGPD: acceptLGPD,
@@ -518,7 +520,22 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
     );
   }
 
-  // Test Step
+  // Render Talentview 3D Test if selected
+  if (testType === 'talentview' && step === 'test') {
+    return (
+      <Talentview3DTest
+        onBack={() => {
+          setTestType(null);
+          setStep('password');
+        }}
+        userData={userData}
+        acceptLGPD={acceptLGPD}
+        acceptCommunications={acceptCommunications}
+      />
+    );
+  }
+
+  // Test Step (RIASEC)
   if (step === 'test') {
     const question = questions[currentQuestion];
     const progress = ((currentQuestion + 1) / questions.length) * 100;
