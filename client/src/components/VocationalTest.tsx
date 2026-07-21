@@ -82,7 +82,7 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
             companyId: company.id,
             password: passwordInput.trim(),
           });
-          if (result) {
+          if (result && result.isValid) {
             isValid = true;
             break;
           }
@@ -103,8 +103,13 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
   };
 
   const handleCompanySelection = () => {
-    if (!userData.partnerCompanyName.trim() || !authorizeCompanyShare) {
-      alert('Por favor, digite o nome da empresa e autorize o compartilhamento de dados');
+    const companyName = userData.partnerCompanyName.trim();
+    if (!companyName) {
+      alert('Por favor, digite o nome da empresa');
+      return;
+    }
+    if (!authorizeCompanyShare) {
+      alert('Por favor, autorize o compartilhamento de dados para continuar');
       return;
     }
     setStep('form');

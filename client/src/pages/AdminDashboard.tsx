@@ -33,9 +33,10 @@ export default function AdminDashboard() {
   const createCompanyMutation = trpc.admin.createCompany.useMutation();
 
   const generatePassword = () => {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+    // Gerar senha legível: 8 caracteres alfanuméricos
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     let password = '';
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 8; i++) {
       password += chars.charAt(Math.floor(Math.random() * chars.length));
     }
     setGeneratedPassword(password);
@@ -49,11 +50,13 @@ export default function AdminDashboard() {
         name: newCompanyName,
         password: newCompanyPassword,
       });
+      alert(`✅ Empresa "${newCompanyName}" criada com sucesso!\n\nSenha: ${newCompanyPassword}\n\nGuarde esta senha em local seguro.`);
       setNewCompanyName('');
       setNewCompanyPassword('');
       setGeneratedPassword('');
     } catch (error) {
       console.error('Error creating company:', error);
+      alert('❌ Erro ao criar empresa. Tente novamente.');
     }
   };
 
