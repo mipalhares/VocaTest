@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import EnterpriseTestSelection from '@/components/EnterpriseTestSelection';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Users, Code, ArrowLeft, AlertCircle } from 'lucide-react';
@@ -11,6 +12,8 @@ export default function EmployeeAccess() {
   const [employeeName, setEmployeeName] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [showTestSelection, setShowTestSelection] = useState(false);
+  const [employeeData, setEmployeeData] = useState<{ accessCode: string; employeeEmail: string; employeeName: string } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,19 +35,38 @@ export default function EmployeeAccess() {
     setIsLoading(true);
     try {
       // TODO: Validar código de acesso e salvar dados do colaborador
-      // Redirecionar para fluxo de teste
-      localStorage.setItem('employeeData', JSON.stringify({
+      // Mostrar seleção de testes
+      setEmployeeData({
         accessCode,
         employeeEmail,
         employeeName,
-      }));
-      setLocation('/employee-test');
+      });
+      setShowTestSelection(true);
     } catch (err) {
       setError('Erro ao validar código. Tente novamente.');
     } finally {
       setIsLoading(false);
     }
   };
+
+  const handleSelectTest = (testType: 'riasec' | 'talentview' | 'disc') => {
+    if (employeeData) {
+      localStorage.setItem('employeeData', JSON.stringify({
+        ...employeeData,
+        testType,
+      }));
+      setLocation('/employee-test');
+    }
+  };
+
+  if (showTestSelection && employeeData) {
+    return (
+      <EnterpriseTestSelection
+        onSelectTest={handleSelectTest}
+        onBack={() => setShowTestSelection(false)}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
@@ -143,7 +165,7 @@ export default function EmployeeAccess() {
               disabled={isLoading || !accessCode || !employeeEmail || !employeeName}
               className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 disabled:opacity-50"
             >
-              {isLoading ? 'Validando...' : 'Começar Teste'}
+              {isLoading ? 'Validando...' : 'Próximo'}
             </Button>
           </form>
 
