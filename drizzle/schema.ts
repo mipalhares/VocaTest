@@ -74,3 +74,44 @@ export const whatsappClicks = mysqlTable("whatsapp_clicks", {
 
 export type WhatsappClick = typeof whatsappClicks.$inferSelect;
 export type InsertWhatsappClick = typeof whatsappClicks.$inferInsert;
+
+// Enterprise Companies Table (Novo fluxo)
+export const enterpriseCompanies = mysqlTable("enterprise_companies", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 20 }).notNull(),
+  cnpj: varchar("cnpj", { length: 20 }),
+  sector: varchar("sector", { length: 100 }),
+  employees: int("employees"), // número de funcionários
+  accessCode: varchar("accessCode", { length: 20 }).notNull().unique(), // código único para colaboradores
+  adminEmail: varchar("adminEmail", { length: 320 }).notNull(), // email do admin da empresa
+  adminPassword: varchar("adminPassword", { length: 255 }).notNull(), // senha do admin
+  isActive: int("isActive").default(1).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EnterpriseCompany = typeof enterpriseCompanies.$inferSelect;
+export type InsertEnterpriseCompany = typeof enterpriseCompanies.$inferInsert;
+
+// Enterprise Test Results Table
+export const enterpriseTestResults = mysqlTable("enterprise_test_results", {
+  id: int("id").autoincrement().primaryKey(),
+  enterpriseCompanyId: int("enterpriseCompanyId").notNull(),
+  employeeEmail: varchar("employeeEmail", { length: 320 }).notNull(),
+  employeeName: varchar("employeeName", { length: 255 }).notNull(),
+  employeePhone: varchar("employeePhone", { length: 20 }),
+  department: varchar("department", { length: 100 }),
+  position: varchar("position", { length: 100 }),
+  testType: varchar("testType", { length: 20 }).default("riasec").notNull(), // 'riasec' or 'talentview'
+  riasecProfile: varchar("riasecProfile", { length: 10 }),
+  talentviewProfile: varchar("talentviewProfile", { length: 50 }),
+  scores: json("scores").notNull(),
+  notes: text("notes"), // notas do RH sobre o resultado
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EnterpriseTestResult = typeof enterpriseTestResults.$inferSelect;
+export type InsertEnterpriseTestResult = typeof enterpriseTestResults.$inferInsert;

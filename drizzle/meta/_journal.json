@@ -22,6 +22,13 @@
       "when": 1783474282411,
       "tag": "0002_talented_chameleon",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1784843300156,
+      "tag": "0003_foamy_speedball",
+      "breakpoints": true
     }
   ]
 }

@@ -224,6 +224,54 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Enterprise Section */}
+      <section className="py-20 bg-slate-800/50">
+        <div className="container">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">Para Empresas</h2>
+            <p className="text-xl text-slate-400">Avalie seus colaboradores e otimize alocação de recursos</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Employee Card */}
+            <Card className="bg-slate-700/50 border-slate-600 p-8 hover:border-blue-500/50 transition">
+              <div className="flex items-start justify-between mb-6">
+                <div>
+                  <h3 className="text-2xl font-bold text-white mb-2">Colaborador</h3>
+                  <p className="text-blue-400 font-semibold">Fazer Teste</p>
+                </div>
+                <Users className="w-8 h-8 text-blue-400" />
+              </div>
+              <p className="text-slate-300 mb-6">Você é um colaborador? Acesse seu teste usando o código fornecido pela sua empresa.</p>
+              <Button
+                onClick={() => setLocation('/employee-access')}
+                className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold"
+              >
+                Acessar Teste <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </Card>
+
+            {/* Enterprise Card */}
+            <Card className="bg-slate-700/50 border-slate-600 p-8 hover:border-emerald-500/50 transition">
+              <div className="flex items-start justify-between mb-6">
+                <div>
+                  <h3 className="text-2xl font-bold text-white mb-2">Empresa</h3>
+                  <p className="text-emerald-400 font-semibold">Gerenciar Testes</p>
+                </div>
+                <TrendingUp className="w-8 h-8 text-emerald-400" />
+              </div>
+              <p className="text-slate-300 mb-6">Sua empresa quer avaliar colaboradores? Cadastre-se e comece a gerenciar testes vocacionais.</p>
+              <Button
+                onClick={() => setLocation('/enterprise-signup')}
+                className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold"
+              >
+                Cadastrar Empresa <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20">
         <div className="container">
