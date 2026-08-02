@@ -117,3 +117,53 @@ export const enterpriseTestResults = mysqlTable("enterprise_test_results", {
 
 export type EnterpriseTestResult = typeof enterpriseTestResults.$inferSelect;
 export type InsertEnterpriseTestResult = typeof enterpriseTestResults.$inferInsert;
+
+// Subscription Plans Table
+export const subscriptionPlans = mysqlTable("subscription_plans", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 100 }).notNull(), // "Starter", "Pro"
+  price: int("price").notNull(), // em centavos: 25000 = R$ 250
+  monthlyTests: int("monthlyTests").notNull(), // 50, 150
+  description: text("description"),
+  isActive: int("isActive").default(1).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SubscriptionPlan = typeof subscriptionPlans.$inferSelect;
+export type InsertSubscriptionPlan = typeof subscriptionPlans.$inferInsert;
+
+// Enterprise Subscriptions Table
+export const enterpriseSubscriptions = mysqlTable("enterprise_subscriptions", {
+  id: int("id").autoincrement().primaryKey(),
+  enterpriseCompanyId: int("enterpriseCompanyId").notNull(),
+  planId: int("planId").notNull(),
+  status: mysqlEnum("status", ["active", "inactive", "expired", "pending"]).default("pending").notNull(),
+  startDate: timestamp("startDate"),
+  endDate: timestamp("endDate"),
+  testsUsed: int("testsUsed").default(0).notNull(),
+  testsRemaining: int("testsRemaining").notNull(), // testsRemaining = monthlyTests - testsUsed
+  paymentStatus: mysqlEnum("paymentStatus", ["pending", "paid", "overdue"]).default("pending").notNull(),
+  paymentDate: timestamp("paymentDate"),
+  notes: text("notes"), // notas sobre a subscrição
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EnterpriseSubscription = typeof enterpriseSubscriptions.$inferSelect;
+export type InsertEnterpriseSubscription = typeof enterpriseSubscriptions.$inferInsert;
+
+// Subscription History Table (para auditoria)
+export const subscriptionHistory = mysqlTable("subscription_history", {
+  id: int("id").autoincrement().primaryKey(),
+  enterpriseSubscriptionId: int("enterpriseSubscriptionId").notNull(),
+  action: varchar("action", { length: 50 }).notNull(), // "created", "renewed", "upgraded", "downgraded", "cancelled"
+  previousPlanId: int("previousPlanId"),
+  newPlanId: int("newPlanId"),
+  amount: int("amount"), // em centavos
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type SubscriptionHistory = typeof subscriptionHistory.$inferSelect;
+export type InsertSubscriptionHistory = typeof subscriptionHistory.$inferInsert;

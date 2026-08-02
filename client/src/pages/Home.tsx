@@ -260,12 +260,12 @@ export default function Home() {
                 </div>
                 <TrendingUp className="w-8 h-8 text-emerald-400" />
               </div>
-              <p className="text-slate-300 mb-6">Sua empresa quer avaliar colaboradores? Cadastre-se e comece a gerenciar testes vocacionais.</p>
+              <p className="text-slate-300 mb-6">Sua empresa quer avaliar colaboradores? Escolha um plano e comece a gerenciar testes vocacionais.</p>
               <Button
-                onClick={() => setLocation('/enterprise-signup')}
+                onClick={() => setLocation('/plan-selection')}
                 className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold"
               >
-                Cadastrar Empresa <ArrowRight className="ml-2 w-4 h-4" />
+                Ver Planos <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Card>
           </div>
