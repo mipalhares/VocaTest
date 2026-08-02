@@ -9,6 +9,8 @@ import AdminLogin from "./pages/AdminLogin";
 import AdminDashboardProtected from "./pages/AdminDashboardProtected";
 import EnterpriseSignup from "./pages/EnterpriseSignup";
 import EmployeeAccess from "./pages/EmployeeAccess";
+import CandidateResults from "./pages/CandidateResults";
+import EnterpriseDashboard from "./pages/EnterpriseDashboard";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -19,6 +21,8 @@ function Router() {
       <Route path={"/admin"} component={AdminDashboardProtected} />
       <Route path={"/enterprise-signup"} component={EnterpriseSignup} />
       <Route path={"/employee-access"} component={EmployeeAccess} />
+      <Route path={"/candidate-results"} component={CandidateResults} />
+      <Route path={"/enterprise-dashboard"} component={EnterpriseDashboard} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
