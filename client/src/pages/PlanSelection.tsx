@@ -54,9 +54,8 @@ export default function PlanSelection() {
 
   const handleSelectPlan = (planId: number) => {
     setSelectedPlan(planId);
-    // TODO: Redirecionar para página de checkout/confirmação
     localStorage.setItem('selectedPlan', JSON.stringify(planId));
-    alert(`Plano ${plans.find(p => p.id === planId)?.name} selecionado! Próximo: Confirmação de pagamento.`);
+    setLocation('/payment-checkout');
   };
 
   const pricePerTest = (price: number, tests: number) => {

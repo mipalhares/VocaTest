@@ -4,10 +4,12 @@ import { Card } from '@/components/ui/card';
 import { Download, Plus, Eye, EyeOff, BarChart3, Users, TrendingUp, CheckCircle } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import SubscriptionManagement from './SubscriptionManagement';
 
 export default function AdminDashboard() {
   const [selectedCompanyId, setSelectedCompanyId] = useState<number | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'subscriptions'>('dashboard');
   const [newCompanyName, setNewCompanyName] = useState('');
   const [newCompanyPassword, setNewCompanyPassword] = useState('');
   const [generatedPassword, setGeneratedPassword] = useState('');
@@ -133,6 +135,38 @@ export default function AdminDashboard() {
           <p className="text-slate-400">Gerenciar empresas e visualizar dados dos testes</p>
         </div>
 
+        {/* Tabs */}
+        <div className="flex gap-4 border-b border-slate-700 mb-8">
+          <button
+            onClick={() => setActiveTab('dashboard')}
+            className={`pb-4 px-4 font-semibold transition-colors ${
+              activeTab === 'dashboard'
+                ? 'text-blue-400 border-b-2 border-blue-400'
+                : 'text-slate-400 hover:text-slate-300'
+            }`}
+          >
+            Dashboard
+          </button>
+          <button
+            onClick={() => setActiveTab('subscriptions')}
+            className={`pb-4 px-4 font-semibold transition-colors ${
+              activeTab === 'subscriptions'
+                ? 'text-blue-400 border-b-2 border-blue-400'
+                : 'text-slate-400 hover:text-slate-300'
+            }`}
+          >
+            Gerenciar Subscrições
+          </button>
+        </div>
+
+        {/* Subscriptions Tab */}
+        {activeTab === 'subscriptions' && (
+          <SubscriptionManagement />
+        )}
+
+        {/* Dashboard Tab */}
+        {activeTab === 'dashboard' && (
+        <>
         {/* Metrics Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <Card className="bg-slate-700/50 border-slate-600 p-6">
@@ -354,6 +388,8 @@ export default function AdminDashboard() {
             )}
           </div>
         </div>
+        </>
+        )}
       </div>
     </div>
   );

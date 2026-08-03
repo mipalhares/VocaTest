@@ -12,6 +12,7 @@ import EmployeeAccess from "./pages/EmployeeAccess";
 import CandidateResults from "./pages/CandidateResults";
 import EnterpriseDashboard from "./pages/EnterpriseDashboard";
 import PlanSelection from "./pages/PlanSelection";
+import PaymentCheckout from "./pages/PaymentCheckout";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -25,6 +26,7 @@ function Router() {
       <Route path={"/candidate-results"} component={CandidateResults} />
       <Route path={"/enterprise-dashboard"} component={EnterpriseDashboard} />
       <Route path={"/plan-selection"} component={PlanSelection} />
+      <Route path={"/payment-checkout"} component={PaymentCheckout} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
