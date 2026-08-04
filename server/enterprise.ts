@@ -108,9 +108,10 @@ export async function saveEmployeeTestResult(data: {
   employeePhone?: string;
   department?: string;
   position?: string;
-  testType: 'riasec' | 'talentview';
-  riasecProfile?: string;
-  talentviewProfile?: string;
+  testType: 'vocaInterest' | 'vocaSkills' | 'vocaStyle';
+  vocaInterestProfile?: string;
+  vocaSkillsProfile?: string;
+  vocaStyleProfile?: string;
   scores: Record<string, any>;
 }) {
   const db = await getDb();
@@ -124,8 +125,9 @@ export async function saveEmployeeTestResult(data: {
     department: data.department,
     position: data.position,
     testType: data.testType,
-    riasecProfile: data.riasecProfile,
-    talentviewProfile: data.talentviewProfile,
+    vocaInterestProfile: data.vocaInterestProfile,
+    vocaSkillsProfile: data.vocaSkillsProfile,
+    vocaStyleProfile: data.vocaStyleProfile,
     scores: data.scores as any,
   });
 

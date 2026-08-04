@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useState } from 'react';
 import { ArrowLeft, Download, RotateCcw, MessageCircle } from 'lucide-react';
-import { questions, riasecTypes, calculateRIASECProfile, WHATSAPP_NUMBER, WHATSAPP_MESSAGE, EAD_ADVENTISTA_INFO, partnerCompanies, getRandomCharacters } from '@/lib/riasecData';
+import { questions, riasecTypes, calculateVocaInterestProfile, WHATSAPP_NUMBER, WHATSAPP_MESSAGE, EAD_ADVENTISTA_INFO, partnerCompanies, getRandomCharacters } from '@/lib/vocaInterestData';
 import { trpc } from '@/lib/trpc';
 import TestSelection from './TestSelection';
 import Talentview3DTest from './Talentview3DTest';
@@ -201,7 +201,7 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
       setCurrentQuestion(currentQuestion + 1);
     } else {
       // Get random 3 characters for the primary type
-      const profileCodes = calculateRIASECProfile(newScores);
+      const profileCodes = calculateVocaInterestProfile(newScores);
       const primaryType = riasecTypes[profileCodes[0]];
       const randomChars = getRandomCharacters(primaryType.similarCharacters, 3);
       setRandomCharacters(randomChars);
@@ -217,8 +217,8 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
           ageRange: userData.ageRange,
           education: userData.education,
           employment: userData.employment,
-          testType: 'riasec',
-          riasecProfile: profileCodes.join(''),
+          testType: 'vocaInterest',
+          vocaInterestProfile: profileCodes.join(''),
           scores: newScores,
           acceptedLGPD: acceptLGPD,
           acceptedCommunications: acceptCommunications,
@@ -616,7 +616,7 @@ export default function VocationalTest({ onBack }: VocationalTestProps) {
   }
 
   // Results Step
-  const profileCodes = calculateRIASECProfile(scores);
+  const profileCodes = calculateVocaInterestProfile(scores);
   const primaryType = riasecTypes[profileCodes[0]];
 
   const openWhatsApp = async () => {

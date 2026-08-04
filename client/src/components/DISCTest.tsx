@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { discQuestions, calculateDISCProfile, getDISCProfileDescription, DISCProfile } from '@/lib/discData';
+import { discQuestions, calculateVocaStyleProfile, getVocaStyleProfileDescription, VocaStyleProfile } from '@/lib/vocaStyleData';
 import { ChevronRight, ChevronLeft, CheckCircle2, AlertCircle } from 'lucide-react';
 
 interface DISCTestProps {
@@ -14,7 +14,7 @@ export default function DISCTest({ companyId, onComplete, onBack }: DISCTestProp
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [showResults, setShowResults] = useState(false);
-  const [profile, setProfile] = useState<DISCProfile | null>(null);
+  const [profile, setProfile] = useState<VocaStyleProfile | null>(null);
   const [profileId, setProfileId] = useState<string>('');
 
   const question = discQuestions[currentQuestion];
@@ -29,8 +29,8 @@ export default function DISCTest({ companyId, onComplete, onBack }: DISCTestProp
       setCurrentQuestion(currentQuestion + 1);
     } else {
       // Teste completo
-      const profileId = calculateDISCProfile(newAnswers);
-      const profileData = getDISCProfileDescription(profileId);
+      const profileId = calculateVocaStyleProfile(newAnswers);
+      const profileData = getVocaStyleProfileDescription(profileId);
       setProfileId(profileId);
       setProfile(profileData);
       setShowResults(true);

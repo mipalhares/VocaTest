@@ -162,10 +162,11 @@ export async function saveTestResult(data: {
   ageRange: string;
   education: string;
   employment: string;
-  testType: 'riasec' | 'talentview';
-  riasecProfile?: string;
-  talentviewProfile?: string;
-  talentviewScores?: any;
+  testType: 'vocaInterest' | 'vocaSkills' | 'vocaStyle';
+  vocaInterestProfile?: string;
+  vocaSkillsProfile?: string;
+  vocaStyleProfile?: string;
+  vocaSkillsScores?: any;
   scores: Record<string, number>;
   acceptedLGPD: boolean;
   acceptedCommunications: boolean;
@@ -184,9 +185,10 @@ export async function saveTestResult(data: {
       education: data.education,
       employment: data.employment,
       testType: data.testType,
-      riasecProfile: data.riasecProfile || null,
-      talentviewProfile: data.talentviewProfile || null,
-      scores: JSON.stringify(data.talentviewScores || data.scores),
+      vocaInterestProfile: data.vocaInterestProfile || null,
+      vocaSkillsProfile: data.vocaSkillsProfile || null,
+      vocaStyleProfile: data.vocaStyleProfile || null,
+      scores: JSON.stringify(data.vocaSkillsScores || data.scores),
       acceptedLGPD: data.acceptedLGPD ? 1 : 0,
       acceptedCommunications: data.acceptedCommunications ? 1 : 0,
     });
@@ -281,7 +283,7 @@ export async function getRiasecDistribution() {
     const distribution: Record<string, number> = {};
 
     for (const result of results) {
-      const profile = result.riasecProfile;
+      const profile = result.vocaInterestProfile;
       if (profile) {
         distribution[profile] = (distribution[profile] || 0) + 1;
       }

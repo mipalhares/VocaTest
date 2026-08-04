@@ -96,7 +96,7 @@ export default function AdminDashboard() {
         result.ageRange,
         result.education,
         result.employment,
-        result.riasecProfile,
+        result.vocaInterestProfile,
         scores.R || 0,
         scores.I || 0,
         scores.A || 0,
@@ -361,7 +361,7 @@ export default function AdminDashboard() {
                                 {result.testType === 'talentview' ? 'Talentview 3D' : 'RIASEC'}
                               </span>
                             </td>
-                            <td className="p-3 text-amber-400 font-semibold">{result.testType === 'talentview' ? result.talentviewProfile : result.riasecProfile}</td>
+                            <td className="p-3 text-amber-400 font-semibold">{result.testType === 'talentview' ? result.vocaSkillsProfile : result.vocaInterestProfile}</td>
                             <td className="p-3">
                               {result.whatsappClicked ? (
                                 <span className="text-green-400">✓ Sim</span>

@@ -10,7 +10,7 @@ export interface DISCQuestion {
   category: 'dominancia' | 'influencia' | 'estabilidade' | 'conformidade';
 }
 
-export interface DISCProfile {
+export interface VocaStyleProfile {
   id: string;
   name: string;
   description: string;
@@ -132,7 +132,7 @@ export const discQuestions: DISCQuestion[] = [
   }
 ];
 
-export const discProfiles: Record<string, DISCProfile> = {
+export const vocaStyleProfiles: Record<string, VocaStyleProfile> = {
   'D': {
     id: 'D',
     name: 'Dominância (D)',
@@ -686,7 +686,7 @@ export const discProfiles: Record<string, DISCProfile> = {
 /**
  * Calcular perfil DISC baseado nas respostas
  */
-export function calculateDISCProfile(answers: Record<number, number>): string {
+export function calculateVocaStyleProfile(answers: Record<number, number>): string {
   const scores = {
     dominancia: 0,
     influencia: 0,
@@ -719,6 +719,6 @@ export function calculateDISCProfile(answers: Record<number, number>): string {
 /**
  * Obter descrição do perfil DISC
  */
-export function getDISCProfileDescription(profileId: string): DISCProfile | null {
-  return discProfiles[profileId] || null;
+export function getVocaStyleProfileDescription(profileId: string): VocaStyleProfile | null {
+  return vocaStyleProfiles[profileId] || null;
 }

@@ -50,10 +50,10 @@ export const testResults = mysqlTable("test_results", {
   ageRange: varchar("ageRange", { length: 50 }).notNull(),
   education: varchar("education", { length: 100 }).notNull(),
   employment: varchar("employment", { length: 100 }).notNull(),
-  testType: varchar("testType", { length: 20 }).default("riasec").notNull(), // 'riasec', 'talentview', or 'disc'
-  riasecProfile: varchar("riasecProfile", { length: 10 }), // ex: "RIA" (optional for talentview/disc)
-  talentviewProfile: varchar("talentviewProfile", { length: 50 }), // ex: "estrategista-inovador" (optional for riasec/disc)
-  discProfile: varchar("discProfile", { length: 10 }), // ex: "DI" (optional for riasec/talentview)
+  testType: varchar("testType", { length: 20 }).default("riasec").notNull(), // 'vocaInterest', 'vocaSkills', or 'vocaStyle'
+  vocaInterestProfile: varchar("vocaInterestProfile", { length: 10 }), // ex: "RIA" (optional for talentview/disc)
+  vocaSkillsProfile: varchar("vocaSkillsProfile", { length: 50 }), // ex: "estrategista-inovador" (optional for riasec/disc)
+  vocaStyleProfile: varchar("vocaStyleProfile", { length: 10 }), // ex: "DI" (optional for riasec/talentview)
   scores: json("scores").notNull(), // {R: 10, I: 15, A: 8, S: 5, E: 12, C: 9} or {competencies: {...}, values: {...}, personality: {...}} or {dominancia: 10, influencia: 15, estabilidade: 8, conformidade: 12}
   acceptedLGPD: int("acceptedLGPD").notNull(),
   acceptedCommunications: int("acceptedCommunications").notNull(),
@@ -105,10 +105,10 @@ export const enterpriseTestResults = mysqlTable("enterprise_test_results", {
   employeePhone: varchar("employeePhone", { length: 20 }),
   department: varchar("department", { length: 100 }),
   position: varchar("position", { length: 100 }),
-  testType: varchar("testType", { length: 20 }).default("riasec").notNull(), // 'riasec', 'talentview', or 'disc'
-  riasecProfile: varchar("riasecProfile", { length: 10 }),
-  talentviewProfile: varchar("talentviewProfile", { length: 50 }),
-  discProfile: varchar("discProfile", { length: 10 }),
+  testType: varchar("testType", { length: 20 }).default("riasec").notNull(), // 'vocaInterest', 'vocaSkills', or 'vocaStyle'
+  vocaInterestProfile: varchar("vocaInterestProfile", { length: 10 }),
+  vocaSkillsProfile: varchar("vocaSkillsProfile", { length: 50 }),
+  vocaStyleProfile: varchar("vocaStyleProfile", { length: 10 }),
   scores: json("scores").notNull(),
   notes: text("notes"), // notas do RH sobre o resultado
   createdAt: timestamp("createdAt").defaultNow().notNull(),

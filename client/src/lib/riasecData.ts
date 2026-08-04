@@ -702,7 +702,7 @@ export const riasecTypes: Record<string, RIASECType> = {
   }
 };
 
-export function calculateRIASECProfile(scores: Record<string, number>): string[] {
+export function calculateVocaInterestProfile(scores: Record<string, number>): string[] {
   const sorted = Object.entries(scores)
     .sort(([, a], [, b]) => b - a)
     .slice(0, 3)

@@ -458,7 +458,7 @@ export const talentviewQuestions: TalentviewQuestion[] = [
   }
 ];
 
-export const talentviewProfiles: Record<string, { name: string; description: string; careers: string[]; recommendations: string[] }> = {
+export const vocaSkillsProfiles: Record<string, { name: string; description: string; careers: string[]; recommendations: string[] }> = {
   'estrategista-inovador': {
     name: 'Estrategista Inovador',
     description: 'Você é um líder visionário que combina pensamento estratégico com criatividade. Busca constantemente novas formas de resolver problemas e está sempre buscando crescimento. Você é confiante, ambicioso e gosta de desafios.',
@@ -616,7 +616,7 @@ export const talentviewProfiles: Record<string, { name: string; description: str
 /**
  * Calcula o perfil Talentview 3D baseado nas respostas
  */
-export function calculateTalentviewProfile(answers: Record<string, number>): TalentviewResult {
+export function calculateVocaSkillsProfile(answers: Record<string, number>): TalentviewResult {
   const competencies: Record<string, number> = {};
   const values: Record<string, number> = {};
   const personality: Record<string, number> = {};
@@ -664,7 +664,7 @@ export function calculateTalentviewProfile(answers: Record<string, number>): Tal
     topPersonality
   );
 
-  const profile = talentviewProfiles[profileKey] || talentviewProfiles['equilibrador-reflexivo'];
+  const profile = vocaSkillsProfiles[profileKey] || vocaSkillsProfiles['equilibrador-reflexivo'];
 
   return {
     competencies: normalizedCompetencies,

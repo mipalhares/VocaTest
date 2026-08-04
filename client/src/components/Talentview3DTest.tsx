@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ArrowLeft, Download, RotateCcw, MessageCircle, ChevronRight } from 'lucide-react';
-import { talentviewQuestions, calculateTalentviewProfile, talentviewProfiles, TalentviewResult } from '@/lib/talentviewData';
+import { talentviewQuestions, calculateVocaSkillsProfile, vocaSkillsProfiles, TalentviewResult } from '@/lib/vocaSkillsData';
 import { trpc } from '@/lib/trpc';
-import { WHATSAPP_NUMBER, WHATSAPP_MESSAGE } from '@/lib/riasecData';
+import { WHATSAPP_NUMBER, WHATSAPP_MESSAGE } from '@/lib/vocaInterestData';
 
 interface Talentview3DTestProps {
   onBack: () => void;
@@ -47,7 +47,7 @@ export default function Talentview3DTest({
       setCurrentQuestion(currentQuestion + 1);
     } else {
       // Test completed
-      const testResult = calculateTalentviewProfile(newAnswers);
+      const testResult = calculateVocaSkillsProfile(newAnswers);
       setResult(testResult);
       setShowResults(true);
 
@@ -62,9 +62,9 @@ export default function Talentview3DTest({
           ageRange: userData.ageRange,
           education: userData.education,
           employment: userData.employment,
-          testType: 'talentview',
-          talentviewProfile: testResult.profile,
-          talentviewScores: testResult,
+          testType: 'vocaSkills',
+          vocaSkillsProfile: testResult.profile,
+          vocaSkillsScores: testResult,
           scores: {},
           acceptedLGPD: acceptLGPD,
           acceptedCommunications: acceptCommunications,
@@ -222,7 +222,7 @@ export default function Talentview3DTest({
 
   // Results
   if (result) {
-    const profile = talentviewProfiles[result.profile];
+    const profile = vocaSkillsProfiles[result.profile];
 
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
