@@ -26,7 +26,7 @@ export interface TalentviewResult {
   recommendations: string[];
 }
 
-export const talentviewQuestions: TalentviewQuestion[] = [
+export const vocaSkillsQuestions: TalentviewQuestion[] = [
   // COMPETÊNCIAS (Questões 1-18)
   {
     id: 'q1',
@@ -622,7 +622,7 @@ export function calculateVocaSkillsProfile(answers: Record<string, number>): Tal
   const personality: Record<string, number> = {};
 
   // Agrupa scores por dimensão
-  talentviewQuestions.forEach(q => {
+  vocaSkillsQuestions.forEach(q => {
     const score = answers[q.id] || 0;
     if (q.dimension === 'competencies') {
       competencies[q.category] = (competencies[q.category] || 0) + score;

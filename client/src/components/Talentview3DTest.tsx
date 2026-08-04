@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ArrowLeft, Download, RotateCcw, MessageCircle, ChevronRight } from 'lucide-react';
-import { talentviewQuestions, calculateVocaSkillsProfile, vocaSkillsProfiles, TalentviewResult } from '@/lib/vocaSkillsData';
+import { vocaSkillsQuestions, calculateVocaSkillsProfile, vocaSkillsProfiles, TalentviewResult } from '@/lib/vocaSkillsData';
 import { trpc } from '@/lib/trpc';
 import { WHATSAPP_NUMBER, WHATSAPP_MESSAGE } from '@/lib/vocaInterestData';
 
@@ -35,15 +35,15 @@ export default function Talentview3DTest({
   const saveResultMutation = trpc.admin.saveTestResult.useMutation();
   const { data: companies = [] } = trpc.admin.getCompanies.useQuery();
 
-  const question = talentviewQuestions[currentQuestion];
-  const progress = Math.round(((currentQuestion + 1) / talentviewQuestions.length) * 100);
+  const question = vocaSkillsQuestions[currentQuestion];
+  const progress = Math.round(((currentQuestion + 1) / vocaSkillsQuestions.length) * 100);
 
   const handleAnswerSelect = (value: number) => {
     const newAnswers = { ...answers, [question.id]: value };
     setAnswers(newAnswers);
 
     // Auto-advance to next question
-    if (currentQuestion < talentviewQuestions.length - 1) {
+    if (currentQuestion < vocaSkillsQuestions.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
     } else {
       // Test completed
@@ -122,7 +122,7 @@ export default function Talentview3DTest({
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h1 className="text-3xl font-bold text-white mb-2">Teste Talentview 3D</h1>
-                <p className="text-slate-400">Pergunta {currentQuestion + 1} de {talentviewQuestions.length}</p>
+                <p className="text-slate-400">Pergunta {currentQuestion + 1} de {vocaSkillsQuestions.length}</p>
               </div>
               <div className="text-right">
                 <div className="text-2xl font-bold text-blue-400">{progress}%</div>
@@ -208,7 +208,7 @@ export default function Talentview3DTest({
             </Button>
 
             <div className="text-sm text-slate-400">
-              {currentQuestion + 1} / {talentviewQuestions.length}
+              {currentQuestion + 1} / {vocaSkillsQuestions.length}
             </div>
 
             <div className="text-sm text-slate-400">

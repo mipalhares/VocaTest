@@ -1,13 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { talentviewQuestions, calculateTalentviewProfile, talentviewProfiles } from '../client/src/lib/talentviewData';
+import { vocaSkillsQuestions, calculateVocaSkillsProfile, vocaSkillsProfiles } from '../client/src/lib/vocaSkillsData';
 
-describe('Talentview 3D Test', () => {
+describe('VocaSkills™ (Perfil Profissional 360) Test', () => {
   it('should have 53 questions', () => {
-    expect(talentviewQuestions.length).toBe(53);
+    expect(vocaSkillsQuestions.length).toBe(53);
   });
 
   it('should have questions with required fields', () => {
-    talentviewQuestions.forEach((q) => {
+    vocaSkillsQuestions.forEach((q) => {
       expect(q).toHaveProperty('id');
       expect(q).toHaveProperty('text');
       expect(q).toHaveProperty('phrase1');
@@ -18,12 +18,12 @@ describe('Talentview 3D Test', () => {
   });
 
   it('should have 8 profiles', () => {
-    const profileKeys = Object.keys(talentviewProfiles);
+    const profileKeys = Object.keys(vocaSkillsProfiles);
     expect(profileKeys.length).toBe(8);
   });
 
   it('should have profiles with required fields', () => {
-    Object.values(talentviewProfiles).forEach((profile) => {
+    Object.values(vocaSkillsProfiles).forEach((profile) => {
       expect(profile).toHaveProperty('name');
       expect(profile).toHaveProperty('description');
       expect(profile).toHaveProperty('careers');
@@ -36,11 +36,11 @@ describe('Talentview 3D Test', () => {
   it('should calculate profile from answers', () => {
     // Create a sample answer set
     const answers: Record<string, number> = {};
-    talentviewQuestions.forEach((q, idx) => {
+    vocaSkillsQuestions.forEach((q, idx) => {
       answers[q.id] = idx % 2 === 0 ? 1 : 2;
     });
 
-    const result = calculateTalentviewProfile(answers);
+    const result = calculateVocaSkillsProfile(answers);
 
     expect(result).toHaveProperty('profile');
     expect(result).toHaveProperty('description');
@@ -52,16 +52,16 @@ describe('Talentview 3D Test', () => {
     expect(result).toHaveProperty('topPersonality');
 
     // Verify profile exists
-    expect(Object.keys(talentviewProfiles)).toContain(result.profile);
+    expect(Object.keys(vocaSkillsProfiles)).toContain(result.profile);
   });
 
   it('should have top 3 items in each category', () => {
     const answers: Record<string, number> = {};
-    talentviewQuestions.forEach((q, idx) => {
+    vocaSkillsQuestions.forEach((q, idx) => {
       answers[q.id] = idx % 2 === 0 ? 1 : 2;
     });
 
-    const result = calculateTalentviewProfile(answers);
+    const result = calculateVocaSkillsProfile(answers);
 
     expect(result.topCompetencies.length).toBe(3);
     expect(result.topValues.length).toBe(3);
@@ -70,11 +70,11 @@ describe('Talentview 3D Test', () => {
 
   it('should have all scores between 0 and 100', () => {
     const answers: Record<string, number> = {};
-    talentviewQuestions.forEach((q, idx) => {
+    vocaSkillsQuestions.forEach((q, idx) => {
       answers[q.id] = idx % 2 === 0 ? 1 : 2;
     });
 
-    const result = calculateTalentviewProfile(answers);
+    const result = calculateVocaSkillsProfile(answers);
 
     Object.values(result.competencies).forEach((score) => {
       expect(score).toBeGreaterThanOrEqual(0);
